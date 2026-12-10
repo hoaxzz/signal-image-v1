@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.cursor/mcp.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated outputs and trained model checkpoints
+outputs/
+checkpoints/
+archive_eksplorasi_pembanding/outputs/
+
+# Local datasets (often large or sensitive)
+Dataset/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ML/Deep Learning specific
+*.pt
+*.pth
+*.bin
+*.onnx
+*.h5
+*.hdf5
+*.model
+*.weights
+*.ckpt
+*.safetensors
+wandb/
+mlruns/
+lightning_logs/
+tensorboard_logs/
+*.log
+*.tfevents.*
+
+# Local copied libraries / submodules (besar & tidak perlu di-repo)
+pytorch_wavelets/
+clear pipeline dari dosen saya/
+
+# Kaggle / competition
+kaggle.json
+*.kaggle/
+.kaggle/
+
+# Data files (large)
+*.npy
+*.npz
+*.parquet
+*.feather
+*.arrow
+*.h5ad
+*.loom
+
+# Archive / compressed
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Cache directories
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage/
+htmlcov/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

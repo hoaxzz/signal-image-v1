@@ -1,0 +1,24 @@
+{
+  "id": "akipss/eegdenoisenet-paper-baselines",
+  "title": "EEGdenoiseNet Paper Baselines - FCNN CNN ResCNN LSTM",
+  "code_file": "eegdenoisenet_four_paper_baselines.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "eeg",
+    "denoising",
+    "eegdenoisenet",
+    "benchmark"
+  ],
+  "dataset_sources": [
+    "akipss/eegdenoisenet"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

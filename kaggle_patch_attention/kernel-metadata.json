@@ -1,0 +1,21 @@
+{
+  "id": "akipss/patch-attention-6-mappings-denoiser",
+  "title": "Patch Attention 6 Mappings Denoiser",
+  "code_file": "patch_attention_6_mappings_denoiser.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

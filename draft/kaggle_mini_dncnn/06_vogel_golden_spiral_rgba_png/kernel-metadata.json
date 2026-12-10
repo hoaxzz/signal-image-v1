@@ -1,0 +1,21 @@
+{
+  "id": "akipss/mini-dncnn-vogel-golden-spiral-rgba-png-denoiser",
+  "title": "Mini-DnCNN Vogel Golden Spiral RGBA PNG Denoiser",
+  "code_file": "mini_dncnn_vogel_golden_spiral_denoiser.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
