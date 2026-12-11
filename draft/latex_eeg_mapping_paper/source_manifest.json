@@ -1,0 +1,102 @@
+[
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/01_hilbert_rgba_png/kaggle_100ep_results/mini_dncnn_outputs/ringkasan_rata_rata_eog_emg_100ep.csv",
+    "bundled": "data/01_summary.csv",
+    "sha256": "6969db58635e455fcbf5d181da48a88b3f00a971e2d09a8d835c14358f0893df"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/01_hilbert_rgba_png/kaggle_100ep_results/mini_dncnn_outputs/hasil_test_eog_mini_dncnn.csv",
+    "bundled": "data/01_eog.csv",
+    "sha256": "43d2692264d02da90f5301ab95afc648f0197284396fd3fa886e3773a27e113c"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/01_hilbert_rgba_png/kaggle_100ep_results/mini_dncnn_outputs/hasil_test_emg_mini_dncnn.csv",
+    "bundled": "data/01_emg.csv",
+    "sha256": "70fa43cab913b0d7fe96d8a0b1ddba1909d094998b0a824a301c9d591b9eb102"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/02_square_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_square_spiral_outputs/ringkasan_rata_rata_eog_emg_100ep_square_spiral.csv",
+    "bundled": "data/02_summary.csv",
+    "sha256": "23bab31cca7ad682af28be2f1cab712aac62bdc7da90a7c018ede2b4b884dbaf"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/02_square_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_square_spiral_outputs/hasil_test_eog_mini_dncnn_square_spiral.csv",
+    "bundled": "data/02_eog.csv",
+    "sha256": "d3343b99d20d0563d9d4af44c9e36fe21aeb9ce88b86333b5dcfe91a15c13587"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/02_square_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_square_spiral_outputs/hasil_test_emg_mini_dncnn_square_spiral.csv",
+    "bundled": "data/02_emg.csv",
+    "sha256": "63545a849ad71361eda501b89dd38877b6f9f95b13dc99e80766395da914d8a2"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/03_morton_z_order_rgba_png/kaggle_100ep_results/mini_dncnn_morton_outputs/ringkasan_rata_rata_eog_emg_100ep_morton.csv",
+    "bundled": "data/03_summary.csv",
+    "sha256": "5f400d7209942767d48e21fa3a2a467cf8c772fc9d72f69f99b6c1de3fb611b5"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/03_morton_z_order_rgba_png/kaggle_100ep_results/mini_dncnn_morton_outputs/hasil_test_eog_mini_dncnn_morton.csv",
+    "bundled": "data/03_eog.csv",
+    "sha256": "f81ee74c578be389aea57b3a6fd434224a01ccff7c4b3da03dd5f3e9e285d56d"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/03_morton_z_order_rgba_png/kaggle_100ep_results/mini_dncnn_morton_outputs/hasil_test_emg_mini_dncnn_morton.csv",
+    "bundled": "data/03_emg.csv",
+    "sha256": "1c760de5f65051dca512f609a5afa59036f74070df10d5aff31680d72d528fe0"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/04_raster_rgba_png/kaggle_100ep_results/mini_dncnn_raster_outputs/ringkasan_rata_rata_eog_emg_100ep_raster.csv",
+    "bundled": "data/04_summary.csv",
+    "sha256": "18b84214f845d0b16ca650c9964506af12bb0fc40a35daea3e69ea73d7f8ba16"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/04_raster_rgba_png/kaggle_100ep_results/mini_dncnn_raster_outputs/hasil_test_eog_mini_dncnn_raster.csv",
+    "bundled": "data/04_eog.csv",
+    "sha256": "61119b9356c7e6586cb0d3d18a9fa6720a5e2de273e067bd7ba8cfa2a13ae453"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/04_raster_rgba_png/kaggle_100ep_results/mini_dncnn_raster_outputs/hasil_test_emg_mini_dncnn_raster.csv",
+    "bundled": "data/04_emg.csv",
+    "sha256": "c806906fd9e6be062b5d31fd761120f5e26ddb0f42bc699675b91f11e24cfd07"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/05_fermat_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_fermat_spiral_outputs/ringkasan_rata_rata_eog_emg_100ep_fermat_spiral.csv",
+    "bundled": "data/05_summary.csv",
+    "sha256": "bf5e8a6be5aec951f671ce71130a903cf8c388d1e22581dd5a678240feb2e968"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/05_fermat_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_fermat_spiral_outputs/hasil_test_eog_mini_dncnn_fermat_spiral.csv",
+    "bundled": "data/05_eog.csv",
+    "sha256": "da6ce084c1aa3cc34d96b91c784f62088fb581826c94585968965efd14a2a241"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/05_fermat_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_fermat_spiral_outputs/hasil_test_emg_mini_dncnn_fermat_spiral.csv",
+    "bundled": "data/05_emg.csv",
+    "sha256": "f6cf541067632be166fe35a0a55780d39785f7e3a63862915b886f7f2ec7980f"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/06_vogel_golden_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_vogel_spiral_outputs/ringkasan_rata_rata_eog_emg_100ep_vogel_spiral.csv",
+    "bundled": "data/06_summary.csv",
+    "sha256": "c48e531c4f6de7e4cf979d3fc6d78a460082ff76f5ca6509804f722aa1cf3681"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/06_vogel_golden_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_vogel_spiral_outputs/hasil_test_eog_mini_dncnn_vogel_spiral.csv",
+    "bundled": "data/06_eog.csv",
+    "sha256": "6bf3cd35f2989abf0d96d4713c79a76be473186ecdad86e18f9a2d1a5f358c73"
+  },
+  {
+    "source": "draft/kaggle_mini_dncnn_2d_image/06_vogel_golden_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_vogel_spiral_outputs/hasil_test_emg_mini_dncnn_vogel_spiral.csv",
+    "bundled": "data/06_emg.csv",
+    "sha256": "5da85b3a24b273ed20a840de2c8e961d45546644cebf86da5858b122dcb64d36"
+  },
+  {
+    "source": "paper sejenis/benchmark_papers_outputs/ringkasan_paper_sejenis.csv",
+    "bundled": "data/local_comparators.csv",
+    "sha256": "3b67bd9e03a903277d6ec5e2d8e4f60994bb027a6a4f5c41f8edd6a3072de96b"
+  },
+  {
+    "source": "draft/eegdenoisenet_paper_baselines/eegdenoisenet_paper_baselines/eegdenoisenet_paper_baselines_summary.csv",
+    "bundled": "data/reference.csv",
+    "sha256": "788c287cac3e2c945e0932190810ea0b9a0a7bace0668047eb7368c6795d65b8"
+  }
+]

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Local adapted comparators; these are not original-paper scores. Different architectures and objectives prevent a representation-only interpretation.}\label{tab:local}
+\begin{tabular}{llrrrrr}\toprule
+Model & Artifact & Parameters & RRMSE$_t$ & RRMSE$_{s,\mathrm{mag}}$ & CC & $\Delta$SNR \\
+\midrule
+STFT-UNet & EMG & 841,857 & 0.5503 & 0.3679 & 0.8243 & 7.9295 \\
+DuoCL (Wang et al., 2023) & EMG & 358,465 & 0.5471 & 0.3645 & 0.8288 & 8.0046 \\
+GCTNet (Yin et al., 2023) & EMG & 255,937 & 0.5558 & 0.3842 & 0.8199 & 7.8181 \\
+STFT-UNet & EOG & 841,857 & 0.4190 & 0.3062 & 0.9056 & 10.3283 \\
+DuoCL (Wang et al., 2023) & EOG & 358,465 & 0.3799 & 0.2603 & 0.9202 & 11.2659 \\
+GCTNet (Yin et al., 2023) & EOG & 255,937 & 0.3794 & 0.2544 & 0.9189 & 11.2925 \\
+\bottomrule\end{tabular}
+\end{table}

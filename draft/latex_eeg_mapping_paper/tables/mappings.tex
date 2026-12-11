@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Archived Mini-DnCNN mapping results, averaged over ten SNR conditions. All models have 38,049 parameters. Spectral error uses FFT magnitude. No across-seed uncertainty is available.}\label{tab:mappings}
+\begin{tabular}{llrrrr}\toprule
+Mapping & Artifact & RRMSE$_t$ & RRMSE$_{s,\mathrm{mag}}$ & CC & $\Delta$SNR (dB) \\
+\midrule
+Hilbert & EOG & 0.4783 & 0.3385 & 0.8746 & 9.0560 \\
+Hilbert & EMG & 0.6373 & 0.4328 & 0.7575 & 6.5862 \\
+Square spiral & EOG & 0.4908 & 0.3378 & 0.8647 & 8.8989 \\
+Square spiral & EMG & 0.6242 & 0.4216 & 0.7650 & 6.8093 \\
+Morton & EOG & 0.4563 & 0.3226 & 0.8854 & 9.4992 \\
+Morton & EMG & 0.6217 & 0.4180 & 0.7697 & 6.8226 \\
+Raster & EOG & 0.4225 & 0.2942 & 0.8997 & 10.2827 \\
+Raster & EMG & 0.5841 & 0.3903 & 0.7966 & 7.4347 \\
+Fermat-labeled & EOG & 0.5718 & 0.4115 & 0.8137 & 7.5026 \\
+Fermat-labeled & EMG & 0.6022 & 0.4131 & 0.7813 & 7.1567 \\
+Vogel & EOG & 0.5034 & 0.3503 & 0.8578 & 8.6524 \\
+Vogel & EMG & 0.7564 & 0.6160 & 0.6362 & 5.0153 \\
+\bottomrule\end{tabular}
+\end{table}

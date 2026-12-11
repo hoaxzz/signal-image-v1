@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\title{Spatial Mapping Matters in Lightweight Image-Domain EEG Denoising: A Six-Representation Study with a Residual Convolutional Network}
+\author{Author names to be completed\\
+\small Department and institution to be completed\\
+\small Corresponding author: email to be completed}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mapping one-dimensional electroencephalographic (EEG) signals to two-dimensional grids enables image-domain convolutional denoising, but the choice of spatial representation can change the neighborhood relationships available to a small network. This study analyzes archived experiments with a 38,049-parameter residual convolutional network across six mappings: Hilbert, square spiral, Morton, raster, an implementation labeled Fermat, and Vogel. The pipeline stores float32 samples in RGBA PNG files and supplies decoded amplitude grids and validity masks to the network. Separate ocular and muscular artifact models were trained for 100 epochs, and performance was summarized over ten nominal input signal-to-noise ratios from $-7$ to $+2$ dB. Among the archived mapping runs, raster achieved the highest mean correlation coefficients, 0.8997 for ocular artifacts and 0.7966 for muscular artifacts, with mean signal-to-noise ratio improvements of 10.2827 and 7.4347 dB. Locally implemented larger comparators achieved higher correlations, indicating an accuracy--parameter-count trade-off rather than universal superiority of the lightweight approach. A separate EEGdenoiseNet-style reference suite is reported independently because its segment lengths, mixing convention, and spectral metric differ. Results support careful treatment of spatial layout as a design variable, but do not establish statistical significance, subject-independent generalization, or unconditional losslessness of discretized spiral mappings. The manuscript documents these limitations and the additional controls required for a confirmatory evaluation.
+\end{abstract}
+\noindent\textbf{Keywords:} EEG denoising; ocular artifacts; muscular artifacts; residual learning; spatial mapping; float32 serialization.
+
+\section{Introduction}
+Electroencephalography provides a noninvasive measurement of electrical brain activity, but its interpretation is complicated by ocular and muscular contamination. Supervised denoising offers a practical approach when clean targets and controlled mixtures are available. EEGdenoiseNet provides a benchmark for studying this problem under reproducible semi-synthetic conditions \citep{eegdenoisenet}. Nevertheless, numerical comparisons depend strongly on signal preparation, source partitioning, mixture scaling, and metric definitions.
+
+Residual convolutional networks have been successful in image denoising \citep{dncnn}. Applying a related approach to EEG requires deciding how temporal samples are arranged on a spatial lattice. A reversible permutation retains sample values but changes the local context seen by a convolution. Thus, reversible storage does not imply equal denoising performance across mappings, nor does a visually structured representation necessarily outperform a simple raster arrangement.
+
+This paper examines six archived mapping experiments using a common lightweight network. Its contributions are: (i) an implementation-grounded description of amplitude-grid denoising with RGBA float32 storage; (ii) a descriptive comparison of six spatial representations for ocular and muscular contamination; and (iii) a protocol-aware comparison with local larger models and a separately reported EEGdenoiseNet-style reference suite. The work is an exploratory analysis of available experiment artifacts, not a new multi-seed replication or a claim of state-of-the-art performance.
+
+\section{Related work and scope}
+EEGdenoiseNet introduced a benchmark dataset and neural baseline experiments for EEG artifact suppression \citep{eegdenoisenet}. The four reference models examined here are new local PyTorch implementations labeled FCNN, SimpleCNN, ComplexCNN, and LSTM. Their results are not the historical scores reported in that publication.
+
+DnCNN motivates predicting a residual component rather than directly estimating the clean signal \citep{dncnn}. The present Mini-DnCNN is a custom four-convolution model with GELU activations and Group Normalization; it is not the original DnCNN architecture. Its use of normalization follows the general motivation of Group Normalization \citep{groupnorm}, without implying an ablation-based advantage in this experiment.
+
+The local comparison collection also contains models labeled DuoCL, GCTNet, and STFT-UNet. These names identify the local experimental implementations. Architectural equivalence to the original DuoCL and GCTNet publications has not been established from the supplied artifacts; therefore, they are treated as adapted comparators rather than exact reproductions. Full original-paper metadata for those two labels must be verified before submission. The custom STFT-UNet uses magnitude estimation with noisy-phase reconstruction. Its limitations should not be interpreted as evidence that the STFT transform is intrinsically irreversible.
+
+\section{Materials and methods}
+\subsection{Data sources and partitioning}
+The image-domain experiments read precomputed clean EEG arrays and corresponding synthetic mixtures from the local dataset-construction pipeline. Both ocular (EOG) and muscular (EMG) experiments use 512-sample segments in the available run records. The loader partitions the ordered clean-source indices into contiguous 80/10/10 training, validation, and test subsets before concatenating mixtures across the ten nominal SNR conditions. It does not implement a subject-wise split or a fresh random source permutation at this stage.
+
+The recorded expanded split sizes are 27,200/3,400/3,400 for EOG and 36,110/4,510/4,520 for EMG. Consequently, the test set contains 340 EOG or 452 EMG source indices at each SNR. Repeated SNR versions of a given clean index remain in the same partition. This prevents that specific form of cross-SNR overlap, but does not demonstrate independence of participants, artifact sources, or upstream duplicated EEG epochs. The original source identities, sampling-rate conversion for the local EMG arrays, and upstream construction metadata require final verification.
+
+\subsection{Spatial representation and serialization}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/pipeline.pdf}
+\caption{Image-domain denoising pipeline. RGBA is a float32 serialization format; the network receives decoded amplitude and mask channels. Round-trip preservation requires valid coordinate assignments.}
+\label{fig:pipeline}
+\end{figure}
+Let $y\in\mathbb{R}^{N}$ denote a noisy epoch and $p(i)$ its assigned pixel coordinate. For an injective assignment, the amplitude grid and active mask are
+\begin{equation}
+Y_{p(i)}=y_i,\qquad M_{p(i)}=1,\quad 0\leq i<N,
+\end{equation}
+with inactive pixels initialized to zero. The first four mappings use a $32\times32$ canvas; the circular mappings use a $64\times64$ canvas. Changing the canvas changes occupancy and the geometry of padding, so this is a representation comparison rather than a strictly controlled traversal-only ablation.
+
+The codec converts each float32 sample to its four little-endian bytes and stores these bytes in the RGBA channels of a PNG. This is binary serialization, not amplitude-to-color quantization. The CNN does \emph{not} operate on four color channels: the bytes are decoded into a single floating-point amplitude channel, which is concatenated with the active mask. Lossless PNG compression preserves the stored bytes, but full signal round-trip preservation also requires unique sample coordinates, safe metadata placement, and a matching decoder. These requirements are especially important for rounded circular coordinates.
+
+The six constructions are:
+\begin{enumerate}
+\item \textbf{Hilbert:} recursive Hilbert traversal, using the first $N$ positions.
+\item \textbf{Square spiral:} a center-out lattice traversal with successive right, down, left, and up runs.
+\item \textbf{Morton:} a Z-order traversal obtained by deinterleaving index bits into horizontal and vertical coordinates.
+\item \textbf{Raster:} row-major placement; 512 samples fill 16 rows of the $32\times32$ canvas.
+\item \textbf{Fermat-labeled implementation:} the source uses $\theta=2\pi K\sqrt{t}$ and $r=R\sqrt{t}$, with $K=8$. Thus $r$ is proportional to $\theta$, not to $\sqrt{\theta}$ as in a mathematical Fermat spiral. The experimental label is retained only to trace the archived result.
+\item \textbf{Vogel:} golden-angle placement with $\theta_i=2.39996323i$ and $r_i=R\sqrt{i/N}$, followed by coordinate discretization.
+\end{enumerate}
+The circular generators round and clip coordinates without an explicit collision-resolution step in the inspected source. No universal bit-exact claim is made for these mappings. Reported scores remain observations of the archived implementations, not evidence that their discrete coordinate maps are bijective.
+
+\subsection{Residual network}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/architecture.pdf}
+\caption{Custom four-convolution residual architecture. Group Normalization uses eight groups. The output artifact estimate is subtracted from the noisy amplitude channel.}
+\label{fig:architecture}
+\end{figure}
+The network accepts $[Y,M]$ and predicts an artifact map:
+\begin{equation}
+\widehat X=Y-f_\theta([Y,M]).
+\end{equation}
+It uses four stride-one, padding-one $3\times3$ convolutions with channel dimensions $2\rightarrow32\rightarrow64\rightarrow32\rightarrow1$. GELU follows the first three convolutions; the second and third convolutional blocks also use Group Normalization with eight groups. Convolutional weights and biases contribute 37,857 parameters, and the normalization layers contribute 192, yielding 38,049 trainable parameters. Float32 parameter values alone occupy 152,196 bytes (approximately 148.6 KiB), excluding serialization overhead, activations, and optimizer state. Parameter count does not establish inference latency or total memory consumption.
+
+\subsection{Image-domain objective and optimization}
+Let $B$ be batch size, $H,W$ the canvas dimensions, $A=\sum_{b,u,v}M_{buv}$, and $\mathcal F_2$ the orthonormal real two-dimensional Fourier transform. The implementation minimizes
+\begin{align}
+\mathcal L_{\mathrm{pix}}&=\frac{\sum_{b,u,v}M_{buv}(\widehat X_{buv}-X_{buv})^2}{A},\\
+\mathcal L_{\mathrm{pad}}&=\frac{1}{BHW}\sum_{b,u,v}[(1-M_{buv})\widehat X_{buv}]^2,\\
+\mathcal L_{\mathrm{freq}}&=\sqrt{\frac{K_f}{\bar N}}\,
+\operatorname{mean}\left|
+|\mathcal F_2(M\odot\widehat X)|-|\mathcal F_2(M\odot X)|
+\right|,\\
+\mathcal L&=\mathcal L_{\mathrm{pix}}+0.25\mathcal L_{\mathrm{freq}}+
+0.05\mathcal L_{\mathrm{pad}},
+\end{align}
+where $K_f=H(\lfloor W/2\rfloor+1)$ and $\bar N=A/B$. All loss terms are evaluated in the grid domain. The two-dimensional frequency term is not an EEG temporal power-spectrum loss.
+
+Training uses seed 42, batch size 256, 100 epochs, AdamW with initial learning rate $2\times10^{-3}$ and weight decay $10^{-4}$, cosine annealing to $10^{-5}$, and gradient-norm clipping at 1.0. The selected checkpoint minimizes validation masked-image RMSE over the training run. EOG and EMG models are fitted separately. The saved CSVs describe one run for each configuration; uncertainty across random seeds is unavailable.
+
+\subsection{Evaluation metrics}
+For clean epoch $x_j$ and estimate $\hat x_j$, define $e_j=\hat x_j-x_j$ and let $J$ be the number of evaluated epochs. The implemented temporal metrics are
+\begin{align}
+\mathrm{RMSE}&=\sqrt{\frac{1}{JN}\sum_j\|e_j\|_2^2},\\
+\mathrm{RRMSE}_t&=\frac1J\sum_j\frac{\|e_j\|_2}{\|x_j\|_2},\\
+\mathrm{SNR}_{\mathrm{out}}&=\frac1J\sum_j20\log_{10}\frac{\|x_j\|_2}{\|e_j\|_2}.
+\end{align}
+Correlation coefficient (CC) is the mean per-epoch Pearson correlation. The local spectral measure is
+\begin{equation}
+\mathrm{RRMSE}_{s,\mathrm{mag}}=\frac1J\sum_j
+\frac{\big\||\mathcal F_1(\hat x_j)|-|\mathcal F_1(x_j)|\big\|_2}
+{\big\||\mathcal F_1(x_j)|\big\|_2},
+\end{equation}
+where $\mathcal F_1$ is the real one-dimensional FFT. Small numerical stabilizers used in code are omitted from the equations for readability. SNR improvement is output SNR minus the measured noisy-input SNR. Mapping summary values are arithmetic means of the ten per-SNR results; mean per-SNR RMSE is not necessarily equal to pooled RMSE. The appendix preserves the available per-SNR values.
+
+\subsection{Comparator protocols}
+The local DuoCL, GCTNet, and STFT-UNet implementations use the precomputed local dataset pipeline and a 100-epoch training budget. Their architecture and objective differ from Mini-DnCNN; their comparison therefore measures complete local configurations rather than the isolated effect of representation. Identical test-source identities should be confirmed with dataset hashes before a formal paired comparison.
+
+The separate EEGdenoiseNet-style reference uses 512-sample EOG at 256 Hz and 1024-sample EMG at 512 Hz, randomized source partitions, per-source preprocessing, and a PSD-based spectral error restricted to 0--120 Hz. It chooses checkpoints within the final 20\% of each model-specific epoch budget. Its mixture generator uses $10^{s/10}$ as an amplitude ratio for nominal label $s$. Under the usual $20\log_{10}$ amplitude convention, these labels correspond approximately to $2s$ dB; the mean measured input level is therefore $-5$ dB rather than the local suite's $-2.5$ dB. The inspected EMG preparation also duplicates clean epochs before splitting, creating a potential clean-source overlap across partitions. These differences preclude a direct cross-suite ranking.
+
+\section{Results}
+\subsection{Comparison of spatial mappings}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/mapping_comparison.pdf}
+\caption{Mean per-SNR correlation for the six archived mapping configurations. Each value is an arithmetic mean across ten SNR conditions from one training run; error bars are not available. Canvas sizes differ between the circular and other mappings.}
+\label{fig:mappings}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/per_snr.pdf}
+\caption{Correlation and SNR improvement by nominal input SNR for EOG and EMG. Points are archived aggregate test metrics; connecting lines are visual guides, not additional observations. No across-seed uncertainty is implied.}
+\label{fig:snr}
+\end{figure}
+\input{tables/mappings.tex}
+Raster has the highest CC and SNR improvement among the six archived mapping runs for both artifact types. Its EOG CC is 0.8997 and its EMG CC is 0.7966. Hilbert reaches 0.8746 and 0.7575, respectively. The absolute raster--Hilbert CC differences are 0.0251 for EOG and 0.0390 for EMG; corresponding differences in mean SNR improvement are 1.2267 and 0.8485 dB.
+
+Morton is the next strongest mapping by CC for EOG, whereas the Fermat-labeled implementation follows raster for EMG. Vogel exhibits the lowest EMG CC (0.6362) and lowest EMG SNR improvement (5.0153 dB). The ordering is artifact-dependent, and a named space-filling or spiral construction does not guarantee an advantage over raster placement. These are descriptive rankings of single-run aggregate values; no statistical significance is implied.
+
+\subsection{Local larger comparators}
+\input{tables/local_comparators.tex}
+The local DuoCL implementation has the highest CC among the three larger comparators for both artifacts: 0.9202 for EOG and 0.8288 for EMG. Its parameter count is 358,465, approximately 9.42 times that of Mini-DnCNN. The raster Mini-DnCNN has approximately 89.4\% fewer parameters, with lower CC by 0.0206 for EOG and 0.0323 for EMG. This supports describing a parameter-count/accuracy trade-off, not superiority in accuracy or verified runtime efficiency.
+
+The local GCTNet comparator reaches EOG CC 0.9189 with 255,937 parameters. STFT-UNet reaches EOG/EMG CC 0.9056/0.8243 with 841,857 parameters. Different loss functions, architectures, and reconstruction constraints prevent attributing these gaps to PNG storage alone.
+
+\subsection{Separate reference experiments}
+\input{tables/reference.tex}
+In the EEGdenoiseNet-style reference suite, ComplexCNN yields the highest EOG CC (0.9112), while LSTM yields the highest EMG CC (0.8396). FCNN has a slightly higher EMG SNR improvement than LSTM. These observations apply only within that suite. In particular, its PSD errors and SNR improvements must not be substituted into the local mapping comparison as if the evaluation conventions were identical.
+
+\section{Discussion}
+\subsection{Why a simple layout can be competitive}
+The raster result challenges an assumption that stronger geometric locality preservation necessarily benefits a shallow EEG denoiser. A convolution uses the neighborhoods induced by the grid, not the original sequence alone. Layout also changes boundary contacts and the distribution of inactive pixels. These mechanisms offer plausible explanations for layout sensitivity, but the current results do not identify which mechanism is causal.
+
+The model has four local convolutional stages, but Group Normalization computes statistics across spatial locations within channel groups. Consequently, describing its entire dependence as a strictly local $9\times9$ receptive field would be incomplete. Controlled experiments without normalization, with matched masks, and with matched canvas sizes would help isolate locality effects.
+
+\subsection{Storage preservation versus signal recovery}
+Byte-exact serialization and successful denoising are different properties. A correct codec can preserve a contaminated signal exactly while a trained model still removes useful EEG content. Conversely, a magnitude-estimation baseline may lose information through its estimation constraints without its underlying transform being inherently lossy. The appropriate evidence consists of codec round-trip tests, independent reconstruction checks, and downstream signal-quality evaluation, rather than visual appearance of the PNG.
+
+For circular mappings, coordinate collisions and reserved metadata locations must be tested explicitly. A future validated implementation should assert uniqueness, quantify occupancy, and compare the decoded float32 bit patterns for every stored sample. If a repaired coordinate generator changes the representation, the models must be retrained and reevaluated; old scores cannot be relabeled as results of the repaired codec.
+
+\subsection{Limitations and validity}
+First, only one training seed is available. Aggregate per-SNR CSVs cannot support reliable paired confidence intervals or source-level significance tests without per-epoch predictions. Second, the contiguous local split is not demonstrably subject-independent, and upstream source reuse remains unverified. Third, circular mappings differ in canvas size as well as ordering, and their coordinate validity is not yet fully audited. Fourth, all experiments are based on controlled mixtures rather than a demonstrated clinical real-noise evaluation.
+
+Fifth, the larger local models are adaptations, and the reference suite differs in preprocessing, mixture scale, segment length, spectral error, and checkpoint selection. Sixth, source notebooks and saved outputs are not a cryptographically linked run record. Some files labeled ``executed'' were reconstructed by injecting log text and execution counts. This manuscript therefore treats CSV files as archived result artifacts and does not claim a new local rerun or verified source-to-checkpoint correspondence. Finally, no device-level latency, energy, or peak-memory benchmark supports a real-time deployment claim.
+
+\subsection{Confirmatory study design}
+A submission-strength follow-up should freeze a dataset manifest with subject and source identifiers; split unique clean and artifact sources before mixture generation; use measured SNR under a documented convention; and evaluate all models on identical test mixtures. All six mappings should use matched canvas conditions where possible, with collision-free encoders and automated bitwise round-trip tests. At least several independent training seeds, source-level paired uncertainty estimates, spectral-band preservation analyses, and an external real-artifact test set are needed. A fair efficiency analysis should include batch-one latency with accelerator synchronization, preprocessing/codec overhead, peak memory, and parameter count.
+
+\section{Conclusion}
+The archived experiments show that spatial representation is a meaningful design choice for a compact image-domain EEG denoiser. Raster, rather than Hilbert or the tested spiral layouts, provides the strongest observed performance within the six-mapping Mini-DnCNN collection. Larger local comparators remain more accurate in correlation, while Mini-DnCNN uses substantially fewer parameters. The evidence supports an exploratory representation study, not a universal superiority or clinical-readiness claim. Source-independent validation, codec verification, matched protocols, and repeated training are required before stronger conclusions can be drawn.
+
+\section*{Declarations}
+\textbf{Author contributions:} To be completed by the actual authors using their verified contributions.
+
+\textbf{Funding:} To be completed; no funding status is inferred.
+
+\textbf{Competing interests:} To be confirmed by all authors.
+
+\textbf{Ethics and consent:} This draft analyzes archived benchmark outputs. The authors must verify the provenance, permissions, original ethics statements, and institutional requirements for all underlying human EEG data. No ethics exemption is asserted here.
+
+\textbf{Data and code availability:} The accompanying draft package contains the aggregate CSVs used to build the tables, a source manifest, and a table-generation script. It does not contain raw EEG, model checkpoints, or a complete executable training environment. A persistent repository, dataset citation, and licenses must be provided before submission.
+
+\textbf{Use of AI assistance:} This manuscript draft was prepared with AI assistance for organization, source inspection, and writing. The authors remain responsible for verifying all claims, references, numerical values, and compliance with the target journal's disclosure policy.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Archived mapping results by nominal input SNR}
+The following values are transcribed automatically from the per-SNR CSVs. They are aggregate observations, not independent training replicates. Spectral error here refers to FFT magnitude, not the reference suite's PSD measure.
+\input{tables/per_snr.tex}
+\end{document}
