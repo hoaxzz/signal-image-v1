@@ -1,0 +1,93 @@
+6.8s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.8s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.8s 3 0.00s - to python to disable frozen modules.
+6.8s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.4s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 7 0.00s - to python to disable frozen modules.
+7.4s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+15.0s 9 PyTorch      : 2.11.0+cu130
+15.0s 10 Device Aktif : cuda (Tesla T4)
+15.0s 11 Models       : ['duocl', 'gctnet', 'stft2d_unet']
+15.0s 12 Artifacts    : ['eog', 'emg'] | EPOCHS=100 | BATCH_SIZE=256 | SMOKE_TEST=False
+15.0s 13 Output Dir   : /kaggle/working/benchmark_papers_outputs
+19.0s 14 [DuoCL (Wang et al., 2023)   ] Output=(4, 512) | Params=358,465
+19.2s 15 [GCTNet (Yin et al., 2023)   ] Output=(4, 512) | Params=255,937
+20.2s 16 [2D-STFT-UNet (Lossy 2D)     ] Output=(4, 512) | Params=841,857
+26.5s 17 
+26.5s 18 === [DuoCL (Wang et al., 2023) | EOG] Training (100 Epoch, Params=358,465) ===
+40.3s 19 Epoch   1/100 ( 13.8s) | val_rmse=0.4328 | rrmse_t=0.4212 | rrmse_s=0.3215 | cc=0.9089 | snr=7.76 dB
+185.4s 20 Epoch  20/100 (158.9s) | val_rmse=0.4469 | rrmse_t=0.4309 | rrmse_s=0.2741 | cc=0.8987 | snr=7.64 dB
+345.1s 21 Epoch  40/100 (318.6s) | val_rmse=0.4655 | rrmse_t=0.4516 | rrmse_s=0.2914 | cc=0.8876 | snr=7.18 dB
+504.4s 22 Epoch  60/100 (477.8s) | val_rmse=0.4703 | rrmse_t=0.4562 | rrmse_s=0.2906 | cc=0.8866 | snr=7.09 dB
+664.7s 23 Epoch  80/100 (638.1s) | val_rmse=0.4818 | rrmse_t=0.4684 | rrmse_s=0.2959 | cc=0.8811 | snr=6.84 dB
+824.3s 24 Epoch 100/100 (797.8s) | val_rmse=0.4841 | rrmse_t=0.4707 | rrmse_s=0.2962 | cc=0.8796 | snr=6.80 dB
+824.3s 25 --> Selesai [duocl_eog] dalam 797.8s | Best Epoch: 4 (Val RMSE=0.3959)
+842.5s 26 
+842.5s 27 === [DuoCL (Wang et al., 2023) | EMG] Training (100 Epoch, Params=358,465) ===
+854.9s 28 Epoch   1/100 ( 12.5s) | val_rmse=0.5739 | rrmse_t=0.5634 | rrmse_s=0.4157 | cc=0.8241 | snr=5.15 dB
+1058.0s 29 Epoch  20/100 (215.5s) | val_rmse=0.6150 | rrmse_t=0.5964 | rrmse_s=0.3838 | cc=0.7984 | snr=4.78 dB
+1270.5s 30 Epoch  40/100 (428.0s) | val_rmse=0.6377 | rrmse_t=0.6171 | rrmse_s=0.3894 | cc=0.7879 | snr=4.50 dB
+1483.6s 31 Epoch  60/100 (641.1s) | val_rmse=0.6411 | rrmse_t=0.6209 | rrmse_s=0.3906 | cc=0.7869 | snr=4.44 dB
+1696.0s 32 Epoch  80/100 (853.5s) | val_rmse=0.6550 | rrmse_t=0.6349 | rrmse_s=0.3991 | cc=0.7743 | snr=4.24 dB
+1908.0s 33 Epoch 100/100 (1065.6s) | val_rmse=0.6566 | rrmse_t=0.6364 | rrmse_s=0.3992 | cc=0.7742 | snr=4.22 dB
+1908.0s 34 --> Selesai [duocl_emg] dalam 1065.6s | Best Epoch: 3 (Val RMSE=0.5577)
+1909.6s 35 
+1909.6s 36 === [GCTNet (Yin et al., 2023) | EOG] Training (100 Epoch, Params=255,937) ===
+1933.3s 37 Epoch   1/100 ( 23.7s) | val_rmse=0.4884 | rrmse_t=0.4789 | rrmse_s=0.3584 | cc=0.8728 | snr=6.58 dB
+2315.3s 38 Epoch  20/100 (405.7s) | val_rmse=0.4328 | rrmse_t=0.4171 | rrmse_s=0.2728 | cc=0.9043 | snr=7.93 dB
+2717.6s 39 Epoch  40/100 (807.9s) | val_rmse=0.4360 | rrmse_t=0.4198 | rrmse_s=0.2734 | cc=0.9022 | snr=7.88 dB
+3119.7s 40 Epoch  60/100 (1210.1s) | val_rmse=0.4338 | rrmse_t=0.4161 | rrmse_s=0.2691 | cc=0.9042 | snr=7.99 dB
+3521.8s 41 Epoch  80/100 (1612.2s) | val_rmse=0.4354 | rrmse_t=0.4183 | rrmse_s=0.2723 | cc=0.9041 | snr=7.93 dB
+3924.0s 42 Epoch 100/100 (2014.4s) | val_rmse=0.4326 | rrmse_t=0.4151 | rrmse_s=0.2700 | cc=0.9047 | snr=8.01 dB
+3924.0s 43 --> Selesai [gctnet_eog] dalam 2014.4s | Best Epoch: 4 (Val RMSE=0.3999)
+3925.1s 44 
+3925.1s 45 === [GCTNet (Yin et al., 2023) | EMG] Training (100 Epoch, Params=255,937) ===
+3953.0s 46 Epoch   1/100 ( 27.9s) | val_rmse=0.5672 | rrmse_t=0.5542 | rrmse_s=0.3786 | cc=0.8234 | snr=5.34 dB
+4460.3s 47 Epoch  20/100 (535.2s) | val_rmse=0.6482 | rrmse_t=0.6316 | rrmse_s=0.3931 | cc=0.7803 | snr=4.23 dB
+4994.2s 48 Epoch  40/100 (1069.1s) | val_rmse=0.6547 | rrmse_t=0.6371 | rrmse_s=0.3920 | cc=0.7783 | snr=4.17 dB
+5528.3s 49 Epoch  60/100 (1603.2s) | val_rmse=0.6512 | rrmse_t=0.6350 | rrmse_s=0.3867 | cc=0.7808 | snr=4.18 dB
+6062.4s 50 Epoch  80/100 (2137.4s) | val_rmse=0.6514 | rrmse_t=0.6344 | rrmse_s=0.3894 | cc=0.7810 | snr=4.20 dB
+6596.4s 51 Epoch 100/100 (2671.3s) | val_rmse=0.6521 | rrmse_t=0.6357 | rrmse_s=0.3893 | cc=0.7809 | snr=4.17 dB
+6596.4s 52 --> Selesai [gctnet_emg] dalam 2671.3s | Best Epoch: 4 (Val RMSE=0.5629)
+6597.8s 53 
+6597.8s 54 === [2D-STFT-UNet (Lossy 2D) | EOG] Training (100 Epoch, Params=841,857) ===
+6618.5s 55 Epoch   1/100 ( 20.7s) | val_rmse=0.4501 | rrmse_t=0.4379 | rrmse_s=0.3192 | cc=0.8958 | snr=7.42 dB
+6901.5s 56 Epoch  20/100 (303.7s) | val_rmse=0.4417 | rrmse_t=0.4274 | rrmse_s=0.2951 | cc=0.8999 | snr=7.68 dB
+7199.3s 57 Epoch  40/100 (601.6s) | val_rmse=0.4507 | rrmse_t=0.4370 | rrmse_s=0.3031 | cc=0.8965 | snr=7.47 dB
+7497.1s 58 Epoch  60/100 (899.3s) | val_rmse=0.4570 | rrmse_t=0.4444 | rrmse_s=0.3097 | cc=0.8923 | snr=7.30 dB
+7795.3s 59 Epoch  80/100 (1197.5s) | val_rmse=0.4674 | rrmse_t=0.4543 | rrmse_s=0.3130 | cc=0.8887 | snr=7.11 dB
+8092.6s 60 Epoch 100/100 (1494.8s) | val_rmse=0.4702 | rrmse_t=0.4574 | rrmse_s=0.3161 | cc=0.8872 | snr=7.04 dB
+8092.6s 61 --> Selesai [stft2d_unet_eog] dalam 1494.8s | Best Epoch: 4 (Val RMSE=0.4368)
+8093.9s 62 
+8093.9s 63 === [2D-STFT-UNet (Lossy 2D) | EMG] Training (100 Epoch, Params=841,857) ===
+8115.3s 64 Epoch   1/100 ( 21.4s) | val_rmse=0.5635 | rrmse_t=0.5497 | rrmse_s=0.3705 | cc=0.8267 | snr=5.42 dB
+8491.1s 65 Epoch  20/100 (397.1s) | val_rmse=0.6435 | rrmse_t=0.6304 | rrmse_s=0.4172 | cc=0.7713 | snr=4.20 dB
+8886.7s 66 Epoch  40/100 (792.7s) | val_rmse=0.6452 | rrmse_t=0.6319 | rrmse_s=0.4090 | cc=0.7740 | snr=4.18 dB
+9281.9s 67 Epoch  60/100 (1187.9s) | val_rmse=0.6731 | rrmse_t=0.6595 | rrmse_s=0.4210 | cc=0.7579 | snr=3.80 dB
+9677.1s 68 Epoch  80/100 (1583.1s) | val_rmse=0.6755 | rrmse_t=0.6611 | rrmse_s=0.4179 | cc=0.7615 | snr=3.79 dB
+10073.0s 69 Epoch 100/100 (1979.1s) | val_rmse=0.6788 | rrmse_t=0.6641 | rrmse_s=0.4180 | cc=0.7608 | snr=3.75 dB
+10073.0s 70 --> Selesai [stft2d_unet_emg] dalam 1979.1s | Best Epoch: 2 (Val RMSE=0.5597)
+10074.7s 71 
+10074.7s 72 === RINGKASAN BENCHMARK PAPER SEJENIS — [EOG] ===
+10074.7s 73 Artefak                     Model  Parameter  Best_Epoch     RMSE  RRMSE_t  RRMSE_s       CC  SNR_keluar_dB  Delta_SNR_dB
+10074.7s 74 EOG GCTNet (Yin et al., 2023)     255937           4 0.394331 0.379393 0.254422 0.918903       8.792533     11.292533
+10074.7s 75 EOG DuoCL (Wang et al., 2023)     358465           4 0.394668 0.379949 0.260275 0.920249       8.765858     11.265858
+10074.7s 76 EOG   2D-STFT-UNet (Lossy 2D)     841857           4 0.430581 0.418987 0.306176 0.905632       7.828253     10.328253
+10074.7s 77 
+10074.7s 78 === RINGKASAN BENCHMARK PAPER SEJENIS — [EMG] ===
+10074.7s 79 Artefak                     Model  Parameter  Best_Epoch     RMSE  RRMSE_t  RRMSE_s       CC  SNR_keluar_dB  Delta_SNR_dB
+10074.7s 80 EMG DuoCL (Wang et al., 2023)     358465           3 0.555897 0.547066 0.364472 0.828828       5.504612      8.004612
+10074.7s 81 EMG   2D-STFT-UNet (Lossy 2D)     841857           2 0.558636 0.550338 0.367916 0.824251       5.429469      7.929469
+10074.7s 82 EMG GCTNet (Yin et al., 2023)     255937           4 0.563814 0.555847 0.384222 0.819947       5.318105      7.818105
+10076.4s 83 Grafik tersimpan di: /kaggle/working/benchmark_papers_outputs/grafik_perbandingan_snr_paper_sejenis.png
+10081.7s 84 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+10081.7s 85 cells[i][c] = re.sub('\\\\\|', '|', cell)
+10081.9s 86 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+10081.9s 87 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+10082.6s 88 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+10082.7s 89 [NbConvertApp] Writing 537567 bytes to __notebook__.ipynb
+10085.3s 90 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+10085.9s 91 [NbConvertApp] Support files will be in __results___files/
+10085.9s 92 [NbConvertApp] Making directory __results___files
+10085.9s 93 [NbConvertApp] Writing 430084 bytes to __results__.html
