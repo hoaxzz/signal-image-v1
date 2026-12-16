@@ -1,0 +1,15 @@
+{
+    "id": "akipss/mini-dncnn-dualpath-6mappings-v5-final",
+    "title": "mini_dncnn_dualpath_6mappings_v5_final",
+    "code_file": "mini_dncnn_dualpath_6mappings_v5_final.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "kernel_sources": [
+        "akipss/syntetic-data-construction"
+    ]
+}
