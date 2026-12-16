@@ -18,9 +18,10 @@ env/
 .ipynb_checkpoints/
 
 # Generated outputs and trained model checkpoints
-outputs/
+**/outputs/**
+!**/outputs/**/
+!**/outputs/**/*.[cC][sS][vV]
 checkpoints/
-archive_eksplorasi_pembanding/outputs/
 
 # Local datasets (often large or sensitive)
 Dataset/
