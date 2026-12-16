@@ -1,0 +1,15 @@
+{
+  "id": "akipss/mini_dncnn_final_v5_superior",
+  "title": "mini_dncnn_final_v5_superior",
+  "code_file": "mini_dncnn_final_v5_superior.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ]
+}

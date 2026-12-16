@@ -1,0 +1,13 @@
+{
+  "id": "akipss/mini-dncnn-six-mapping-normalized",
+  "title": "Mini DnCNN Six Mapping Normalized",
+  "code_file": "mini-dncnn-six-mapping-normalized.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["akipss/syntetic-data-construction"]
+}

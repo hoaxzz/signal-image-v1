@@ -1,0 +1,23 @@
+{
+  "id": "akipss/mini-dncnn-6-mappings-maxabs-norm",
+  "id_no": 151838201,
+  "title": "Mini DnCNN 6 Mappings MaxAbs Norm",
+  "code_file": "mini-dncnn-6-mappings-maxabs-norm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

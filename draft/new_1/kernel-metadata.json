@@ -1,0 +1,23 @@
+{
+  "id": "akipss/mini-dncnn-topo-v4-all6-superior",
+  "id_no": 152077499,
+  "title": "mini dncnn topo v4 all6 superior",
+  "code_file": "mini_dncnn_topo_v4_all6_superior.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

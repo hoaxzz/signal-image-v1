@@ -1,0 +1,15 @@
+{
+  "id": "akipss/mini_dncnn_6mappings_maxabs_norm",
+  "title": "Mini DnCNN 6 Mappings MaxAbs Norm",
+  "code_file": "mini_dncnn_6mappings_maxabs_norm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ]
+}
