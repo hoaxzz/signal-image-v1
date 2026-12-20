@@ -1,0 +1,3 @@
+Mapping,Grid,Total_Samples,Unique_Coordinates,Collision_Before_Resolution,Collision_After_Resolution,Mean_Coordinate_Displacement,Max_Coordinate_Displacement,Reconstruction_RMSE,Max_Absolute_Error,PNG_Payload_Exact,Bit_Exact_Recovery
+vogel_spiral,32,512,512,8,0,0.38747562588816675,0.702427885031512,7.2444575e-09,1.1920929e-07,True,False
+vogel_spiral,64,512,512,0,0,0.3791549030000819,0.7026875714261641,7.2444575e-09,1.1920929e-07,True,False
