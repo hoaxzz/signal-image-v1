@@ -1,0 +1,15 @@
+{
+  "id": "akipss/mini-dncnn-v6-02-morton",
+  "title": "mini-dncnn-v6-02-morton",
+  "code_file": "mini-dncnn-v6-02-morton.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ]
+}

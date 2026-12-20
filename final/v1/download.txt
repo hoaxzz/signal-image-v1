@@ -1,0 +1,758 @@
+7.9s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.9s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.9s 3 0.00s - to python to disable frozen modules.
+7.9s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.5s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.5s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.5s 7 0.00s - to python to disable frozen modules.
+8.5s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+17.0s 9 [RESUME] Tidak ada output lama di Kaggle Input; memakai output lokal bila ada.
+17.0s 10 Device Aktif       : cuda (Tesla T4 x2) | AMP FP16: True
+17.0s 11 Artifacts Target   : ['eog', 'emg'] | Grid Policy: adaptive
+17.0s 12 Mapping part1       : ['Raster', 'Morton / Z-Order', 'Hilbert'] | Total job: 6
+17.0s 13 Normalization Mode : max_abs (s = max(abs(noisy)) per segmen)
+17.0s 14 Output Dir         : /kaggle/working/mini_dncnn_max_abs_joint_v1_part1_outputs
+17.1s 15 === VERIFIKASI RGBA PNG LOSSLESS (scale=2.9645) ===
+17.1s 16 [Raster                | 32x32 & 64x64] Verified
+17.1s 17 [Morton / Z-Order      | 32x32 & 64x64] Verified
+17.2s 18 [Hilbert               | 32x32 & 64x64] Verified
+17.4s 19 Arsitektur training (hidden=48) Dual-Path Topology-Aware MiniDnCNN: 142,663 parameter (~557.3 KB)
+17.7s 20 PNG preprocessing: 3/3
+17.7s 21 PNG preprocessing: 3/3
+17.7s 22 PNG preprocessing: 3/3
+17.7s 23 PNG preprocessing: 3/3
+17.8s 24 PNG preprocessing: 3/3
+17.8s 25 PNG preprocessing: 3/3
+17.8s 26 [OK] Vektor/grid ekuivalen bit-for-bit dengan round-trip PNG: 3 mapping x 2 grid.
+19.4s 27 Dataset [EOG] -> Train: (27200, 512) | Val: (3400, 512) | Test: (3400, 512)
+19.4s 28 
+19.4s 29 === JOB 1/6: EOG / Raster ===
+19.4s 30 
+19.4s 31 >>> [EOG | Raster (32x32)] Training (Max 55 Ep, Patience=14, batch=256)
+19.4s 32 Menyiapkan vektor equivalent (tanpa cache grid raksasa)...
+24.7s 33 Siap training | device=cuda | GPU aktif=2 | cache vektor=112.9 MiB
+35.5s 34 [Heartbeat] Ep 1/55 batch 50/107 | loss=9.1411
+38.9s 35 [Heartbeat] Ep 1/55 batch 100/107 | loss=5.5480
+40.1s 36 Ep  1/55 (15.4s | lr=1.0e-03) | Loss: 5.2853 | Val RMSE: 0.6316 | Val RRMSE_t: 0.6162 | Val RRMSE_s: 0.4607 | Val CC: 0.8066 | Best: 1 | checkpoint OK
+43.5s 37 [Heartbeat] Ep 2/55 batch 50/107 | loss=1.4554
+46.8s 38 [Heartbeat] Ep 2/55 batch 100/107 | loss=1.3079
+47.8s 39 Ep  2/55 (7.7s | lr=1.5e-03) | Loss: 1.2909 | Val RMSE: 0.4914 | Val RRMSE_t: 0.4751 | Val RRMSE_s: 0.3312 | Val CC: 0.8800 | Best: 2 | checkpoint OK
+51.1s 40 [Heartbeat] Ep 3/55 batch 50/107 | loss=1.0619
+54.5s 41 [Heartbeat] Ep 3/55 batch 100/107 | loss=1.0257
+55.4s 42 Ep  3/55 (7.6s | lr=2.0e-03) | Loss: 1.0192 | Val RMSE: 0.4777 | Val RRMSE_t: 0.4562 | Val RRMSE_s: 0.3040 | Val CC: 0.8881 | Best: 3 | checkpoint OK
+58.8s 43 [Heartbeat] Ep 4/55 batch 50/107 | loss=0.9150
+62.2s 44 [Heartbeat] Ep 4/55 batch 100/107 | loss=0.9012
+63.1s 45 Ep  4/55 (7.7s | lr=2.0e-03) | Loss: 0.8987 | Val RMSE: 0.4642 | Val RRMSE_t: 0.4430 | Val RRMSE_s: 0.3035 | Val CC: 0.8961 | Best: 4 | checkpoint OK
+66.5s 46 [Heartbeat] Ep 5/55 batch 50/107 | loss=0.8516
+69.8s 47 [Heartbeat] Ep 5/55 batch 100/107 | loss=0.8391
+70.7s 48 Ep  5/55 (7.6s | lr=2.0e-03) | Loss: 0.8375 | Val RMSE: 0.4340 | Val RRMSE_t: 0.4158 | Val RRMSE_s: 0.2793 | Val CC: 0.9056 | Best: 5 | checkpoint OK
+74.1s 49 [Heartbeat] Ep 6/55 batch 50/107 | loss=0.8046
+77.4s 50 [Heartbeat] Ep 6/55 batch 100/107 | loss=0.7977
+78.4s 51 Ep  6/55 (7.6s | lr=2.0e-03) | Loss: 0.7968 | Val RMSE: 0.4231 | Val RRMSE_t: 0.4041 | Val RRMSE_s: 0.2712 | Val CC: 0.9104 | Best: 6 | checkpoint OK
+81.7s 52 [Heartbeat] Ep 7/55 batch 50/107 | loss=0.7723
+85.0s 53 [Heartbeat] Ep 7/55 batch 100/107 | loss=0.7646
+85.9s 54 Ep  7/55 (7.6s | lr=2.0e-03) | Loss: 0.7631 | Val RMSE: 0.4244 | Val RRMSE_t: 0.4054 | Val RRMSE_s: 0.2750 | Val CC: 0.9105 | Best: 6 | checkpoint OK
+89.3s 55 [Heartbeat] Ep 8/55 batch 50/107 | loss=0.7457
+92.6s 56 [Heartbeat] Ep 8/55 batch 100/107 | loss=0.7351
+93.5s 57 Ep  8/55 (7.6s | lr=2.0e-03) | Loss: 0.7358 | Val RMSE: 0.4347 | Val RRMSE_t: 0.4155 | Val RRMSE_s: 0.2880 | Val CC: 0.9083 | Best: 6 | checkpoint OK
+96.9s 58 [Heartbeat] Ep 9/55 batch 50/107 | loss=0.7123
+100.2s 59 [Heartbeat] Ep 9/55 batch 100/107 | loss=0.7054
+101.2s 60 Ep  9/55 (7.7s | lr=2.0e-03) | Loss: 0.7045 | Val RMSE: 0.4180 | Val RRMSE_t: 0.3997 | Val RRMSE_s: 0.2688 | Val CC: 0.9116 | Best: 9 | checkpoint OK
+104.6s 61 [Heartbeat] Ep 10/55 batch 50/107 | loss=0.6875
+107.9s 62 [Heartbeat] Ep 10/55 batch 100/107 | loss=0.6806
+108.9s 63 Ep 10/55 (7.7s | lr=2.0e-03) | Loss: 0.6792 | Val RMSE: 0.4213 | Val RRMSE_t: 0.4005 | Val RRMSE_s: 0.2716 | Val CC: 0.9126 | Best: 9 | checkpoint OK
+112.3s 64 [Heartbeat] Ep 11/55 batch 50/107 | loss=0.6640
+115.7s 65 [Heartbeat] Ep 11/55 batch 100/107 | loss=0.6588
+116.6s 66 Ep 11/55 (7.7s | lr=2.0e-03) | Loss: 0.6571 | Val RMSE: 0.4158 | Val RRMSE_t: 0.3986 | Val RRMSE_s: 0.2762 | Val CC: 0.9129 | Best: 11 | checkpoint OK
+120.0s 67 [Heartbeat] Ep 12/55 batch 50/107 | loss=0.6306
+123.5s 68 [Heartbeat] Ep 12/55 batch 100/107 | loss=0.6281
+124.4s 69 Ep 12/55 (7.8s | lr=2.0e-03) | Loss: 0.6289 | Val RMSE: 0.4274 | Val RRMSE_t: 0.4063 | Val RRMSE_s: 0.2677 | Val CC: 0.9090 | Best: 11 | checkpoint OK
+127.9s 70 [Heartbeat] Ep 13/55 batch 50/107 | loss=0.6187
+131.3s 71 [Heartbeat] Ep 13/55 batch 100/107 | loss=0.6167
+132.3s 72 Ep 13/55 (7.8s | lr=2.0e-03) | Loss: 0.6154 | Val RMSE: 0.4232 | Val RRMSE_t: 0.4045 | Val RRMSE_s: 0.2738 | Val CC: 0.9099 | Best: 11 | checkpoint OK
+135.7s 73 [Heartbeat] Ep 14/55 batch 50/107 | loss=0.5973
+139.1s 74 [Heartbeat] Ep 14/55 batch 100/107 | loss=0.5936
+140.1s 75 Ep 14/55 (7.8s | lr=2.0e-03) | Loss: 0.5911 | Val RMSE: 0.4276 | Val RRMSE_t: 0.4082 | Val RRMSE_s: 0.2777 | Val CC: 0.9086 | Best: 11 | checkpoint OK
+143.5s 76 [Heartbeat] Ep 15/55 batch 50/107 | loss=0.5609
+146.9s 77 [Heartbeat] Ep 15/55 batch 100/107 | loss=0.5645
+147.9s 78 Ep 15/55 (7.8s | lr=2.0e-03) | Loss: 0.5651 | Val RMSE: 0.4261 | Val RRMSE_t: 0.4072 | Val RRMSE_s: 0.2748 | Val CC: 0.9086 | Best: 11 | checkpoint OK
+151.3s 79 [Heartbeat] Ep 16/55 batch 50/107 | loss=0.5513
+154.7s 80 [Heartbeat] Ep 16/55 batch 100/107 | loss=0.5440
+155.6s 81 Ep 16/55 (7.7s | lr=1.0e-03) | Loss: 0.5457 | Val RMSE: 0.4387 | Val RRMSE_t: 0.4222 | Val RRMSE_s: 0.2870 | Val CC: 0.9021 | Best: 11 | checkpoint OK
+159.0s 82 [Heartbeat] Ep 17/55 batch 50/107 | loss=0.5171
+162.4s 83 [Heartbeat] Ep 17/55 batch 100/107 | loss=0.5124
+163.4s 84 Ep 17/55 (7.8s | lr=1.0e-03) | Loss: 0.5112 | Val RMSE: 0.4275 | Val RRMSE_t: 0.4093 | Val RRMSE_s: 0.2771 | Val CC: 0.9075 | Best: 11 | checkpoint OK
+166.8s 85 [Heartbeat] Ep 18/55 batch 50/107 | loss=0.4877
+170.1s 86 [Heartbeat] Ep 18/55 batch 100/107 | loss=0.4880
+171.1s 87 Ep 18/55 (7.8s | lr=1.0e-03) | Loss: 0.4872 | Val RMSE: 0.4314 | Val RRMSE_t: 0.4128 | Val RRMSE_s: 0.2783 | Val CC: 0.9058 | Best: 11 | checkpoint OK
+174.6s 88 [Heartbeat] Ep 19/55 batch 50/107 | loss=0.4782
+178.0s 89 [Heartbeat] Ep 19/55 batch 100/107 | loss=0.4795
+178.9s 90 Ep 19/55 (7.8s | lr=1.0e-03) | Loss: 0.4790 | Val RMSE: 0.4362 | Val RRMSE_t: 0.4177 | Val RRMSE_s: 0.2807 | Val CC: 0.9041 | Best: 11 | checkpoint OK
+182.4s 91 [Heartbeat] Ep 20/55 batch 50/107 | loss=0.4567
+185.7s 92 [Heartbeat] Ep 20/55 batch 100/107 | loss=0.4562
+186.7s 93 Ep 20/55 (7.8s | lr=1.0e-03) | Loss: 0.4565 | Val RMSE: 0.4389 | Val RRMSE_t: 0.4211 | Val RRMSE_s: 0.2839 | Val CC: 0.9024 | Best: 11 | checkpoint OK
+190.1s 94 [Heartbeat] Ep 21/55 batch 50/107 | loss=0.4631
+193.6s 95 [Heartbeat] Ep 21/55 batch 100/107 | loss=0.4609
+194.5s 96 Ep 21/55 (7.8s | lr=5.0e-04) | Loss: 0.4602 | Val RMSE: 0.4333 | Val RRMSE_t: 0.4146 | Val RRMSE_s: 0.2799 | Val CC: 0.9054 | Best: 11 | checkpoint OK
+197.9s 97 [Heartbeat] Ep 22/55 batch 50/107 | loss=0.4320
+201.4s 98 [Heartbeat] Ep 22/55 batch 100/107 | loss=0.4333
+202.3s 99 Ep 22/55 (7.8s | lr=5.0e-04) | Loss: 0.4335 | Val RMSE: 0.4326 | Val RRMSE_t: 0.4134 | Val RRMSE_s: 0.2775 | Val CC: 0.9058 | Best: 11 | checkpoint OK
+205.7s 100 [Heartbeat] Ep 23/55 batch 50/107 | loss=0.4309
+209.2s 101 [Heartbeat] Ep 23/55 batch 100/107 | loss=0.4282
+210.2s 102 Ep 23/55 (7.8s | lr=5.0e-04) | Loss: 0.4278 | Val RMSE: 0.4348 | Val RRMSE_t: 0.4157 | Val RRMSE_s: 0.2799 | Val CC: 0.9044 | Best: 11 | checkpoint OK
+213.6s 103 [Heartbeat] Ep 24/55 batch 50/107 | loss=0.4223
+217.1s 104 [Heartbeat] Ep 24/55 batch 100/107 | loss=0.4222
+218.0s 105 Ep 24/55 (7.9s | lr=5.0e-04) | Loss: 0.4220 | Val RMSE: 0.4393 | Val RRMSE_t: 0.4210 | Val RRMSE_s: 0.2836 | Val CC: 0.9021 | Best: 11 | checkpoint OK
+221.5s 106 [Heartbeat] Ep 25/55 batch 50/107 | loss=0.4138
+224.9s 107 [Heartbeat] Ep 25/55 batch 100/107 | loss=0.4145
+225.9s 108 Ep 25/55 (7.8s | lr=5.0e-04) | Loss: 0.4142 | Val RMSE: 0.4386 | Val RRMSE_t: 0.4200 | Val RRMSE_s: 0.2816 | Val CC: 0.9028 | Best: 11 | checkpoint OK
+225.9s 109 [Early Stopping] Best epoch 11; tidak membaik 14 epoch.
+226.0s 110 [TEST PNG] EOG | Raster: mulai evaluasi 10 SNR
+226.7s 111 [TEST PNG] SNR -7 dB OK | RRMSE_t=0.4644
+227.3s 112 [TEST PNG] SNR -6 dB OK | RRMSE_t=0.4383
+228.0s 113 [TEST PNG] SNR -5 dB OK | RRMSE_t=0.4167
+228.6s 114 [TEST PNG] SNR -4 dB OK | RRMSE_t=0.3993
+229.2s 115 [TEST PNG] SNR -3 dB OK | RRMSE_t=0.3856
+229.9s 116 [TEST PNG] SNR -2 dB OK | RRMSE_t=0.3748
+230.5s 117 [TEST PNG] SNR -1 dB OK | RRMSE_t=0.3666
+231.2s 118 [TEST PNG] SNR +0 dB OK | RRMSE_t=0.3607
+231.8s 119 [TEST PNG] SNR +1 dB OK | RRMSE_t=0.3568
+232.4s 120 [TEST PNG] SNR +2 dB OK | RRMSE_t=0.3542
+232.4s 121 --> SELESAI [EOG | Raster] Best Ep=11 | Mean RMSE=0.4061 | Mean RRMSE_t=0.3917 | Mean RRMSE_s=0.2691 | Mean CC=0.9159 | Mean ΔSNR=+10.9873 dB | 3.5 menit
+232.6s 122 
+232.6s 123 === JOB 2/6: EOG / Morton / Z-Order ===
+232.6s 124 
+232.6s 125 >>> [EOG | Morton / Z-Order (32x32)] Training (Max 55 Ep, Patience=14, batch=256)
+232.6s 126 Menyiapkan vektor equivalent (tanpa cache grid raksasa)...
+232.7s 127 Siap training | device=cuda | GPU aktif=2 | cache vektor=112.9 MiB
+236.2s 128 [Heartbeat] Ep 1/55 batch 50/107 | loss=9.4318
+239.6s 129 [Heartbeat] Ep 1/55 batch 100/107 | loss=5.6304
+240.6s 130 Ep  1/55 (7.9s | lr=1.0e-03) | Loss: 5.3676 | Val RMSE: 0.6432 | Val RRMSE_t: 0.6312 | Val RRMSE_s: 0.4738 | Val CC: 0.7908 | Best: 1 | checkpoint OK
+244.0s 131 [Heartbeat] Ep 2/55 batch 50/107 | loss=1.4839
+247.4s 132 [Heartbeat] Ep 2/55 batch 100/107 | loss=1.3425
+248.4s 133 Ep  2/55 (7.8s | lr=1.5e-03) | Loss: 1.3287 | Val RMSE: 0.5055 | Val RRMSE_t: 0.4929 | Val RRMSE_s: 0.3479 | Val CC: 0.8692 | Best: 2 | checkpoint OK
+251.9s 134 [Heartbeat] Ep 3/55 batch 50/107 | loss=1.1362
+255.3s 135 [Heartbeat] Ep 3/55 batch 100/107 | loss=1.0828
+256.2s 136 Ep  3/55 (7.8s | lr=2.0e-03) | Loss: 1.0762 | Val RMSE: 0.4850 | Val RRMSE_t: 0.4657 | Val RRMSE_s: 0.3106 | Val CC: 0.8829 | Best: 3 | checkpoint OK
+259.7s 137 [Heartbeat] Ep 4/55 batch 50/107 | loss=0.9902
+263.1s 138 [Heartbeat] Ep 4/55 batch 100/107 | loss=0.9663
+264.1s 139 Ep  4/55 (7.8s | lr=2.0e-03) | Loss: 0.9643 | Val RMSE: 0.4638 | Val RRMSE_t: 0.4502 | Val RRMSE_s: 0.3274 | Val CC: 0.8916 | Best: 4 | checkpoint OK
+267.5s 140 [Heartbeat] Ep 5/55 batch 50/107 | loss=0.9358
+270.9s 141 [Heartbeat] Ep 5/55 batch 100/107 | loss=0.9187
+271.9s 142 Ep  5/55 (7.8s | lr=2.0e-03) | Loss: 0.9169 | Val RMSE: 0.4425 | Val RRMSE_t: 0.4275 | Val RRMSE_s: 0.3041 | Val CC: 0.9008 | Best: 5 | checkpoint OK
+275.2s 143 [Heartbeat] Ep 6/55 batch 50/107 | loss=0.8664
+278.6s 144 [Heartbeat] Ep 6/55 batch 100/107 | loss=0.8640
+279.6s 145 Ep  6/55 (7.7s | lr=2.0e-03) | Loss: 0.8625 | Val RMSE: 0.4362 | Val RRMSE_t: 0.4214 | Val RRMSE_s: 0.2954 | Val CC: 0.9029 | Best: 6 | checkpoint OK
+282.9s 146 [Heartbeat] Ep 7/55 batch 50/107 | loss=0.8252
+286.3s 147 [Heartbeat] Ep 7/55 batch 100/107 | loss=0.8222
+287.2s 148 Ep  7/55 (7.7s | lr=2.0e-03) | Loss: 0.8206 | Val RMSE: 0.4466 | Val RRMSE_t: 0.4313 | Val RRMSE_s: 0.2964 | Val CC: 0.8983 | Best: 6 | checkpoint OK
+290.6s 149 [Heartbeat] Ep 8/55 batch 50/107 | loss=0.8240
+294.0s 150 [Heartbeat] Ep 8/55 batch 100/107 | loss=0.8042
+294.9s 151 Ep  8/55 (7.7s | lr=2.0e-03) | Loss: 0.8034 | Val RMSE: 0.4390 | Val RRMSE_t: 0.4222 | Val RRMSE_s: 0.2880 | Val CC: 0.9026 | Best: 6 | checkpoint OK
+298.3s 152 [Heartbeat] Ep 9/55 batch 50/107 | loss=0.7718
+301.7s 153 [Heartbeat] Ep 9/55 batch 100/107 | loss=0.7672
+302.7s 154 Ep  9/55 (7.8s | lr=2.0e-03) | Loss: 0.7654 | Val RMSE: 0.4324 | Val RRMSE_t: 0.4162 | Val RRMSE_s: 0.2998 | Val CC: 0.9073 | Best: 9 | checkpoint OK
+306.1s 155 [Heartbeat] Ep 10/55 batch 50/107 | loss=0.7418
+309.5s 156 [Heartbeat] Ep 10/55 batch 100/107 | loss=0.7451
+310.5s 157 Ep 10/55 (7.8s | lr=2.0e-03) | Loss: 0.7452 | Val RMSE: 0.4319 | Val RRMSE_t: 0.4167 | Val RRMSE_s: 0.2965 | Val CC: 0.9039 | Best: 9 | checkpoint OK
+313.9s 158 [Heartbeat] Ep 11/55 batch 50/107 | loss=0.7200
+317.3s 159 [Heartbeat] Ep 11/55 batch 100/107 | loss=0.7208
+318.3s 160 Ep 11/55 (7.8s | lr=2.0e-03) | Loss: 0.7189 | Val RMSE: 0.4289 | Val RRMSE_t: 0.4122 | Val RRMSE_s: 0.2862 | Val CC: 0.9068 | Best: 11 | checkpoint OK
+321.7s 161 [Heartbeat] Ep 12/55 batch 50/107 | loss=0.7058
+325.0s 162 [Heartbeat] Ep 12/55 batch 100/107 | loss=0.6960
+326.0s 163 Ep 12/55 (7.7s | lr=2.0e-03) | Loss: 0.6960 | Val RMSE: 0.4338 | Val RRMSE_t: 0.4168 | Val RRMSE_s: 0.2994 | Val CC: 0.9073 | Best: 11 | checkpoint OK
+329.3s 164 [Heartbeat] Ep 13/55 batch 50/107 | loss=0.6838
+332.7s 165 [Heartbeat] Ep 13/55 batch 100/107 | loss=0.6797
+333.6s 166 Ep 13/55 (7.7s | lr=2.0e-03) | Loss: 0.6782 | Val RMSE: 0.4320 | Val RRMSE_t: 0.4157 | Val RRMSE_s: 0.2930 | Val CC: 0.9070 | Best: 11 | checkpoint OK
+337.0s 167 [Heartbeat] Ep 14/55 batch 50/107 | loss=0.6527
+340.4s 168 [Heartbeat] Ep 14/55 batch 100/107 | loss=0.6552
+341.4s 169 Ep 14/55 (7.8s | lr=2.0e-03) | Loss: 0.6530 | Val RMSE: 0.4329 | Val RRMSE_t: 0.4154 | Val RRMSE_s: 0.2849 | Val CC: 0.9049 | Best: 11 | checkpoint OK
+344.7s 170 [Heartbeat] Ep 15/55 batch 50/107 | loss=0.6323
+348.1s 171 [Heartbeat] Ep 15/55 batch 100/107 | loss=0.6306
+349.0s 172 Ep 15/55 (7.6s | lr=2.0e-03) | Loss: 0.6291 | Val RMSE: 0.4374 | Val RRMSE_t: 0.4215 | Val RRMSE_s: 0.2933 | Val CC: 0.9027 | Best: 11 | checkpoint OK
+352.4s 173 [Heartbeat] Ep 16/55 batch 50/107 | loss=0.6123
+355.8s 174 [Heartbeat] Ep 16/55 batch 100/107 | loss=0.6153
+356.7s 175 Ep 16/55 (7.7s | lr=1.0e-03) | Loss: 0.6144 | Val RMSE: 0.4418 | Val RRMSE_t: 0.4261 | Val RRMSE_s: 0.2920 | Val CC: 0.9004 | Best: 11 | checkpoint OK
+360.1s 176 [Heartbeat] Ep 17/55 batch 50/107 | loss=0.5609
+363.5s 177 [Heartbeat] Ep 17/55 batch 100/107 | loss=0.5569
+364.4s 178 Ep 17/55 (7.7s | lr=1.0e-03) | Loss: 0.5560 | Val RMSE: 0.4407 | Val RRMSE_t: 0.4241 | Val RRMSE_s: 0.2860 | Val CC: 0.9013 | Best: 11 | checkpoint OK
+367.8s 179 [Heartbeat] Ep 18/55 batch 50/107 | loss=0.5434
+371.2s 180 [Heartbeat] Ep 18/55 batch 100/107 | loss=0.5405
+372.2s 181 Ep 18/55 (7.8s | lr=1.0e-03) | Loss: 0.5393 | Val RMSE: 0.4366 | Val RRMSE_t: 0.4196 | Val RRMSE_s: 0.2861 | Val CC: 0.9033 | Best: 11 | checkpoint OK
+375.6s 182 [Heartbeat] Ep 19/55 batch 50/107 | loss=0.5212
+379.0s 183 [Heartbeat] Ep 19/55 batch 100/107 | loss=0.5184
+380.0s 184 Ep 19/55 (7.7s | lr=1.0e-03) | Loss: 0.5171 | Val RMSE: 0.4428 | Val RRMSE_t: 0.4266 | Val RRMSE_s: 0.2922 | Val CC: 0.9004 | Best: 11 | checkpoint OK
+383.3s 185 [Heartbeat] Ep 20/55 batch 50/107 | loss=0.5014
+386.7s 186 [Heartbeat] Ep 20/55 batch 100/107 | loss=0.4989
+387.7s 187 Ep 20/55 (7.7s | lr=1.0e-03) | Loss: 0.4989 | Val RMSE: 0.4487 | Val RRMSE_t: 0.4320 | Val RRMSE_s: 0.2920 | Val CC: 0.8975 | Best: 11 | checkpoint OK
+391.1s 188 [Heartbeat] Ep 21/55 batch 50/107 | loss=0.4979
+394.4s 189 [Heartbeat] Ep 21/55 batch 100/107 | loss=0.4958
+395.3s 190 Ep 21/55 (7.7s | lr=5.0e-04) | Loss: 0.4961 | Val RMSE: 0.4432 | Val RRMSE_t: 0.4260 | Val RRMSE_s: 0.2874 | Val CC: 0.9002 | Best: 11 | checkpoint OK
+398.7s 191 [Heartbeat] Ep 22/55 batch 50/107 | loss=0.4751
+402.1s 192 [Heartbeat] Ep 22/55 batch 100/107 | loss=0.4697
+403.1s 193 Ep 22/55 (7.8s | lr=5.0e-04) | Loss: 0.4692 | Val RMSE: 0.4439 | Val RRMSE_t: 0.4265 | Val RRMSE_s: 0.2877 | Val CC: 0.9002 | Best: 11 | checkpoint OK
+406.5s 194 [Heartbeat] Ep 23/55 batch 50/107 | loss=0.4583
+409.8s 195 [Heartbeat] Ep 23/55 batch 100/107 | loss=0.4560
+410.8s 196 Ep 23/55 (7.7s | lr=5.0e-04) | Loss: 0.4557 | Val RMSE: 0.4519 | Val RRMSE_t: 0.4355 | Val RRMSE_s: 0.2933 | Val CC: 0.8961 | Best: 11 | checkpoint OK
+414.2s 197 [Heartbeat] Ep 24/55 batch 50/107 | loss=0.4497
+417.6s 198 [Heartbeat] Ep 24/55 batch 100/107 | loss=0.4470
+418.5s 199 Ep 24/55 (7.7s | lr=5.0e-04) | Loss: 0.4462 | Val RMSE: 0.4462 | Val RRMSE_t: 0.4291 | Val RRMSE_s: 0.2903 | Val CC: 0.8990 | Best: 11 | checkpoint OK
+421.9s 200 [Heartbeat] Ep 25/55 batch 50/107 | loss=0.4377
+425.3s 201 [Heartbeat] Ep 25/55 batch 100/107 | loss=0.4375
+426.2s 202 Ep 25/55 (7.7s | lr=5.0e-04) | Loss: 0.4375 | Val RMSE: 0.4461 | Val RRMSE_t: 0.4295 | Val RRMSE_s: 0.2912 | Val CC: 0.8988 | Best: 11 | checkpoint OK
+426.2s 203 [Early Stopping] Best epoch 11; tidak membaik 14 epoch.
+426.4s 204 [TEST PNG] EOG | Morton / Z-Order: mulai evaluasi 10 SNR
+427.0s 205 [TEST PNG] SNR -7 dB OK | RRMSE_t=0.4896
+427.6s 206 [TEST PNG] SNR -6 dB OK | RRMSE_t=0.4585
+428.2s 207 [TEST PNG] SNR -5 dB OK | RRMSE_t=0.4326
+428.9s 208 [TEST PNG] SNR -4 dB OK | RRMSE_t=0.4113
+429.5s 209 [TEST PNG] SNR -3 dB OK | RRMSE_t=0.3942
+430.1s 210 [TEST PNG] SNR -2 dB OK | RRMSE_t=0.3806
+430.7s 211 [TEST PNG] SNR -1 dB OK | RRMSE_t=0.3702
+431.4s 212 [TEST PNG] SNR +0 dB OK | RRMSE_t=0.3625
+432.0s 213 [TEST PNG] SNR +1 dB OK | RRMSE_t=0.3571
+432.6s 214 [TEST PNG] SNR +2 dB OK | RRMSE_t=0.3535
+432.6s 215 --> SELESAI [EOG | Morton / Z-Order] Best Ep=11 | Mean RMSE=0.4143 | Mean RRMSE_t=0.4010 | Mean RRMSE_s=0.2729 | Mean CC=0.9124 | Mean ΔSNR=+10.7741 dB | 3.3 menit
+432.8s 216 
+432.8s 217 === JOB 3/6: EOG / Hilbert ===
+432.8s 218 
+432.8s 219 >>> [EOG | Hilbert (32x32)] Training (Max 55 Ep, Patience=14, batch=256)
+432.8s 220 Menyiapkan vektor equivalent (tanpa cache grid raksasa)...
+432.9s 221 Siap training | device=cuda | GPU aktif=2 | cache vektor=112.9 MiB
+436.3s 222 [Heartbeat] Ep 1/55 batch 50/107 | loss=10.3120
+439.7s 223 [Heartbeat] Ep 1/55 batch 100/107 | loss=6.1526
+440.6s 224 Ep  1/55 (7.8s | lr=1.0e-03) | Loss: 5.8494 | Val RMSE: 0.6421 | Val RRMSE_t: 0.6283 | Val RRMSE_s: 0.4402 | Val CC: 0.7860 | Best: 1 | checkpoint OK
+444.0s 225 [Heartbeat] Ep 2/55 batch 50/107 | loss=1.3418
+447.4s 226 [Heartbeat] Ep 2/55 batch 100/107 | loss=1.2507
+448.4s 227 Ep  2/55 (7.7s | lr=1.5e-03) | Loss: 1.2420 | Val RMSE: 0.5121 | Val RRMSE_t: 0.5019 | Val RRMSE_s: 0.3654 | Val CC: 0.8646 | Best: 2 | checkpoint OK
+451.8s 228 [Heartbeat] Ep 3/55 batch 50/107 | loss=1.1205
+455.1s 229 [Heartbeat] Ep 3/55 batch 100/107 | loss=1.0725
+456.1s 230 Ep  3/55 (7.7s | lr=2.0e-03) | Loss: 1.0684 | Val RMSE: 0.4892 | Val RRMSE_t: 0.4754 | Val RRMSE_s: 0.3531 | Val CC: 0.8826 | Best: 3 | checkpoint OK
+459.5s 231 [Heartbeat] Ep 4/55 batch 50/107 | loss=0.9863
+462.9s 232 [Heartbeat] Ep 4/55 batch 100/107 | loss=0.9765
+463.9s 233 Ep  4/55 (7.8s | lr=2.0e-03) | Loss: 0.9756 | Val RMSE: 0.4910 | Val RRMSE_t: 0.4720 | Val RRMSE_s: 0.3156 | Val CC: 0.8806 | Best: 4 | checkpoint OK
+467.3s 234 [Heartbeat] Ep 5/55 batch 50/107 | loss=0.9325
+470.7s 235 [Heartbeat] Ep 5/55 batch 100/107 | loss=0.9269
+471.7s 236 Ep  5/55 (7.8s | lr=2.0e-03) | Loss: 0.9259 | Val RMSE: 0.4649 | Val RRMSE_t: 0.4511 | Val RRMSE_s: 0.3227 | Val CC: 0.8908 | Best: 5 | checkpoint OK
+475.0s 237 [Heartbeat] Ep 6/55 batch 50/107 | loss=0.9084
+478.4s 238 [Heartbeat] Ep 6/55 batch 100/107 | loss=0.8898
+479.3s 239 Ep  6/55 (7.7s | lr=2.0e-03) | Loss: 0.8893 | Val RMSE: 0.4659 | Val RRMSE_t: 0.4528 | Val RRMSE_s: 0.3240 | Val CC: 0.8886 | Best: 5 | checkpoint OK
+482.8s 240 [Heartbeat] Ep 7/55 batch 50/107 | loss=0.8681
+486.2s 241 [Heartbeat] Ep 7/55 batch 100/107 | loss=0.8632
+487.1s 242 Ep  7/55 (7.8s | lr=2.0e-03) | Loss: 0.8613 | Val RMSE: 0.4575 | Val RRMSE_t: 0.4409 | Val RRMSE_s: 0.3011 | Val CC: 0.8957 | Best: 7 | checkpoint OK
+490.5s 243 [Heartbeat] Ep 8/55 batch 50/107 | loss=0.8353
+493.8s 244 [Heartbeat] Ep 8/55 batch 100/107 | loss=0.8338
+494.8s 245 Ep  8/55 (7.7s | lr=2.0e-03) | Loss: 0.8341 | Val RMSE: 0.4510 | Val RRMSE_t: 0.4307 | Val RRMSE_s: 0.2868 | Val CC: 0.8984 | Best: 8 | checkpoint OK
+498.2s 246 [Heartbeat] Ep 9/55 batch 50/107 | loss=0.8086
+501.6s 247 [Heartbeat] Ep 9/55 batch 100/107 | loss=0.8042
+502.5s 248 Ep  9/55 (7.7s | lr=2.0e-03) | Loss: 0.8030 | Val RMSE: 0.4398 | Val RRMSE_t: 0.4207 | Val RRMSE_s: 0.2835 | Val CC: 0.9030 | Best: 9 | checkpoint OK
+505.9s 249 [Heartbeat] Ep 10/55 batch 50/107 | loss=0.7742
+509.2s 250 [Heartbeat] Ep 10/55 batch 100/107 | loss=0.7693
+510.2s 251 Ep 10/55 (7.7s | lr=2.0e-03) | Loss: 0.7703 | Val RMSE: 0.4369 | Val RRMSE_t: 0.4219 | Val RRMSE_s: 0.2991 | Val CC: 0.9031 | Best: 9 | checkpoint OK
+513.6s 252 [Heartbeat] Ep 11/55 batch 50/107 | loss=0.7537
+517.0s 253 [Heartbeat] Ep 11/55 batch 100/107 | loss=0.7497
+517.9s 254 Ep 11/55 (7.7s | lr=2.0e-03) | Loss: 0.7496 | Val RMSE: 0.4531 | Val RRMSE_t: 0.4398 | Val RRMSE_s: 0.3198 | Val CC: 0.8955 | Best: 9 | checkpoint OK
+521.3s 255 [Heartbeat] Ep 12/55 batch 50/107 | loss=0.7359
+524.7s 256 [Heartbeat] Ep 12/55 batch 100/107 | loss=0.7268
+525.6s 257 Ep 12/55 (7.7s | lr=2.0e-03) | Loss: 0.7270 | Val RMSE: 0.4356 | Val RRMSE_t: 0.4193 | Val RRMSE_s: 0.2923 | Val CC: 0.9050 | Best: 12 | checkpoint OK
+529.0s 258 [Heartbeat] Ep 13/55 batch 50/107 | loss=0.7058
+532.4s 259 [Heartbeat] Ep 13/55 batch 100/107 | loss=0.7015
+533.4s 260 Ep 13/55 (7.7s | lr=2.0e-03) | Loss: 0.7021 | Val RMSE: 0.4398 | Val RRMSE_t: 0.4236 | Val RRMSE_s: 0.2869 | Val CC: 0.9019 | Best: 12 | checkpoint OK
+536.8s 261 [Heartbeat] Ep 14/55 batch 50/107 | loss=0.6919
+540.2s 262 [Heartbeat] Ep 14/55 batch 100/107 | loss=0.6935
+541.2s 263 Ep 14/55 (7.8s | lr=2.0e-03) | Loss: 0.6920 | Val RMSE: 0.4389 | Val RRMSE_t: 0.4221 | Val RRMSE_s: 0.2939 | Val CC: 0.9039 | Best: 12 | checkpoint OK
+544.5s 264 [Heartbeat] Ep 15/55 batch 50/107 | loss=0.6689
+547.9s 265 [Heartbeat] Ep 15/55 batch 100/107 | loss=0.6683
+548.9s 266 Ep 15/55 (7.7s | lr=2.0e-03) | Loss: 0.6680 | Val RMSE: 0.4507 | Val RRMSE_t: 0.4357 | Val RRMSE_s: 0.3092 | Val CC: 0.8998 | Best: 12 | checkpoint OK
+552.2s 267 [Heartbeat] Ep 16/55 batch 50/107 | loss=0.6550
+555.6s 268 [Heartbeat] Ep 16/55 batch 100/107 | loss=0.6486
+556.6s 269 Ep 16/55 (7.7s | lr=2.0e-03) | Loss: 0.6474 | Val RMSE: 0.4490 | Val RRMSE_t: 0.4335 | Val RRMSE_s: 0.2981 | Val CC: 0.8981 | Best: 12 | checkpoint OK
+560.0s 270 [Heartbeat] Ep 17/55 batch 50/107 | loss=0.6184
+563.4s 271 [Heartbeat] Ep 17/55 batch 100/107 | loss=0.6231
+564.3s 272 Ep 17/55 (7.7s | lr=1.0e-03) | Loss: 0.6238 | Val RMSE: 0.4361 | Val RRMSE_t: 0.4193 | Val RRMSE_s: 0.2850 | Val CC: 0.9038 | Best: 12 | checkpoint OK
+567.7s 273 [Heartbeat] Ep 18/55 batch 50/107 | loss=0.5773
+571.1s 274 [Heartbeat] Ep 18/55 batch 100/107 | loss=0.5716
+572.1s 275 Ep 18/55 (7.7s | lr=1.0e-03) | Loss: 0.5707 | Val RMSE: 0.4409 | Val RRMSE_t: 0.4243 | Val RRMSE_s: 0.2856 | Val CC: 0.9021 | Best: 12 | checkpoint OK
+575.4s 276 [Heartbeat] Ep 19/55 batch 50/107 | loss=0.5533
+578.8s 277 [Heartbeat] Ep 19/55 batch 100/107 | loss=0.5530
+579.8s 278 Ep 19/55 (7.7s | lr=1.0e-03) | Loss: 0.5514 | Val RMSE: 0.4416 | Val RRMSE_t: 0.4261 | Val RRMSE_s: 0.2923 | Val CC: 0.9009 | Best: 12 | checkpoint OK
+583.2s 279 [Heartbeat] Ep 20/55 batch 50/107 | loss=0.5448
+586.5s 280 [Heartbeat] Ep 20/55 batch 100/107 | loss=0.5459
+587.5s 281 Ep 20/55 (7.7s | lr=1.0e-03) | Loss: 0.5460 | Val RMSE: 0.4467 | Val RRMSE_t: 0.4309 | Val RRMSE_s: 0.2896 | Val CC: 0.8987 | Best: 12 | checkpoint OK
+590.9s 282 [Heartbeat] Ep 21/55 batch 50/107 | loss=0.5358
+594.3s 283 [Heartbeat] Ep 21/55 batch 100/107 | loss=0.5365
+595.2s 284 Ep 21/55 (7.7s | lr=1.0e-03) | Loss: 0.5364 | Val RMSE: 0.4456 | Val RRMSE_t: 0.4303 | Val RRMSE_s: 0.2943 | Val CC: 0.8986 | Best: 12 | checkpoint OK
+598.6s 285 [Heartbeat] Ep 22/55 batch 50/107 | loss=0.5197
+602.0s 286 [Heartbeat] Ep 22/55 batch 100/107 | loss=0.5157
+602.9s 287 Ep 22/55 (7.7s | lr=5.0e-04) | Loss: 0.5149 | Val RMSE: 0.4442 | Val RRMSE_t: 0.4278 | Val RRMSE_s: 0.2897 | Val CC: 0.9002 | Best: 12 | checkpoint OK
+606.3s 288 [Heartbeat] Ep 23/55 batch 50/107 | loss=0.4878
+609.7s 289 [Heartbeat] Ep 23/55 batch 100/107 | loss=0.4864
+610.6s 290 Ep 23/55 (7.7s | lr=5.0e-04) | Loss: 0.4859 | Val RMSE: 0.4488 | Val RRMSE_t: 0.4326 | Val RRMSE_s: 0.2900 | Val CC: 0.8981 | Best: 12 | checkpoint OK
+614.0s 291 [Heartbeat] Ep 24/55 batch 50/107 | loss=0.4767
+617.3s 292 [Heartbeat] Ep 24/55 batch 100/107 | loss=0.4742
+618.3s 293 Ep 24/55 (7.7s | lr=5.0e-04) | Loss: 0.4735 | Val RMSE: 0.4535 | Val RRMSE_t: 0.4379 | Val RRMSE_s: 0.2943 | Val CC: 0.8955 | Best: 12 | checkpoint OK
+621.6s 294 [Heartbeat] Ep 25/55 batch 50/107 | loss=0.4659
+625.0s 295 [Heartbeat] Ep 25/55 batch 100/107 | loss=0.4673
+626.0s 296 Ep 25/55 (7.7s | lr=5.0e-04) | Loss: 0.4667 | Val RMSE: 0.4466 | Val RRMSE_t: 0.4308 | Val RRMSE_s: 0.2905 | Val CC: 0.8987 | Best: 12 | checkpoint OK
+629.3s 297 [Heartbeat] Ep 26/55 batch 50/107 | loss=0.4556
+632.7s 298 [Heartbeat] Ep 26/55 batch 100/107 | loss=0.4542
+633.7s 299 Ep 26/55 (7.7s | lr=5.0e-04) | Loss: 0.4540 | Val RMSE: 0.4470 | Val RRMSE_t: 0.4313 | Val RRMSE_s: 0.2911 | Val CC: 0.8987 | Best: 12 | checkpoint OK
+633.7s 300 [Early Stopping] Best epoch 12; tidak membaik 14 epoch.
+633.9s 301 [TEST PNG] EOG | Hilbert: mulai evaluasi 10 SNR
+634.5s 302 [TEST PNG] SNR -7 dB OK | RRMSE_t=0.5111
+635.1s 303 [TEST PNG] SNR -6 dB OK | RRMSE_t=0.4772
+635.7s 304 [TEST PNG] SNR -5 dB OK | RRMSE_t=0.4487
+636.4s 305 [TEST PNG] SNR -4 dB OK | RRMSE_t=0.4252
+637.0s 306 [TEST PNG] SNR -3 dB OK | RRMSE_t=0.4060
+637.7s 307 [TEST PNG] SNR -2 dB OK | RRMSE_t=0.3906
+638.3s 308 [TEST PNG] SNR -1 dB OK | RRMSE_t=0.3785
+638.9s 309 [TEST PNG] SNR +0 dB OK | RRMSE_t=0.3694
+639.5s 310 [TEST PNG] SNR +1 dB OK | RRMSE_t=0.3629
+640.2s 311 [TEST PNG] SNR +2 dB OK | RRMSE_t=0.3582
+640.2s 312 --> SELESAI [EOG | Hilbert] Best Ep=12 | Mean RMSE=0.4254 | Mean RRMSE_t=0.4128 | Mean RRMSE_s=0.2843 | Mean CC=0.9081 | Mean ΔSNR=+10.5039 dB | 3.5 menit
+642.3s 313 Dataset [EMG] -> Train: (36110, 512) | Val: (4510, 512) | Test: (4520, 512)
+642.3s 314 
+642.3s 315 === JOB 4/6: EMG / Raster ===
+642.3s 316 
+642.3s 317 >>> [EMG | Raster (32x32)] Training (Max 60 Ep, Patience=16, batch=256)
+642.3s 318 Menyiapkan vektor equivalent (tanpa cache grid raksasa)...
+642.4s 319 Siap training | device=cuda | GPU aktif=2 | cache vektor=149.9 MiB
+646.0s 320 [Heartbeat] Ep 1/60 batch 50/142 | loss=13.2572
+649.4s 321 [Heartbeat] Ep 1/60 batch 100/142 | loss=7.5397
+653.0s 322 Ep  1/60 (10.6s | lr=3.9e-04) | Loss: 5.7680 | Val RMSE: 0.6609 | Val RRMSE_t: 0.6442 | Val RRMSE_s: 0.4456 | Val CC: 0.7769 | Best: 1 | checkpoint OK
+656.6s 323 [Heartbeat] Ep 2/60 batch 50/142 | loss=1.4940
+660.1s 324 [Heartbeat] Ep 2/60 batch 100/142 | loss=1.4685
+663.7s 325 Ep  2/60 (10.7s | lr=5.6e-04) | Loss: 1.4481 | Val RMSE: 0.6395 | Val RRMSE_t: 0.6225 | Val RRMSE_s: 0.4199 | Val CC: 0.7923 | Best: 2 | checkpoint OK
+667.3s 326 [Heartbeat] Ep 3/60 batch 50/142 | loss=1.3794
+670.8s 327 [Heartbeat] Ep 3/60 batch 100/142 | loss=1.3734
+674.4s 328 Ep  3/60 (10.7s | lr=7.3e-04) | Loss: 1.3667 | Val RMSE: 0.6219 | Val RRMSE_t: 0.6066 | Val RRMSE_s: 0.4139 | Val CC: 0.8019 | Best: 3 | checkpoint OK
+678.0s 329 [Heartbeat] Ep 4/60 batch 50/142 | loss=1.3462
+681.6s 330 [Heartbeat] Ep 4/60 batch 100/142 | loss=1.3420
+685.2s 331 Ep  4/60 (10.8s | lr=9.0e-04) | Loss: 1.3376 | Val RMSE: 0.6127 | Val RRMSE_t: 0.5972 | Val RRMSE_s: 0.4076 | Val CC: 0.8079 | Best: 4 | checkpoint OK
+688.7s 332 [Heartbeat] Ep 5/60 batch 50/142 | loss=1.3258
+692.2s 333 [Heartbeat] Ep 5/60 batch 100/142 | loss=1.3199
+695.7s 334 Ep  5/60 (10.5s | lr=9.0e-04) | Loss: 1.3163 | Val RMSE: 0.6024 | Val RRMSE_t: 0.5885 | Val RRMSE_s: 0.4052 | Val CC: 0.8128 | Best: 5 | checkpoint OK
+699.2s 335 [Heartbeat] Ep 6/60 batch 50/142 | loss=1.3000
+702.7s 336 [Heartbeat] Ep 6/60 batch 100/142 | loss=1.2968
+706.2s 337 Ep  6/60 (10.5s | lr=9.0e-04) | Loss: 1.2936 | Val RMSE: 0.6151 | Val RRMSE_t: 0.5959 | Val RRMSE_s: 0.3955 | Val CC: 0.8121 | Best: 5 | checkpoint OK
+709.7s 338 [Heartbeat] Ep 7/60 batch 50/142 | loss=1.2762
+713.1s 339 [Heartbeat] Ep 7/60 batch 100/142 | loss=1.2747
+716.7s 340 Ep  7/60 (10.4s | lr=9.0e-04) | Loss: 1.2742 | Val RMSE: 0.5968 | Val RRMSE_t: 0.5812 | Val RRMSE_s: 0.3940 | Val CC: 0.8176 | Best: 7 | checkpoint OK
+720.1s 341 [Heartbeat] Ep 8/60 batch 50/142 | loss=1.2623
+723.6s 342 [Heartbeat] Ep 8/60 batch 100/142 | loss=1.2613
+727.1s 343 Ep  8/60 (10.5s | lr=9.0e-04) | Loss: 1.2567 | Val RMSE: 0.6029 | Val RRMSE_t: 0.5842 | Val RRMSE_s: 0.3850 | Val CC: 0.8179 | Best: 7 | checkpoint OK
+730.6s 344 [Heartbeat] Ep 9/60 batch 50/142 | loss=1.2479
+734.1s 345 [Heartbeat] Ep 9/60 batch 100/142 | loss=1.2453
+737.6s 346 Ep  9/60 (10.5s | lr=9.0e-04) | Loss: 1.2443 | Val RMSE: 0.5895 | Val RRMSE_t: 0.5774 | Val RRMSE_s: 0.4062 | Val CC: 0.8169 | Best: 9 | checkpoint OK
+741.1s 347 [Heartbeat] Ep 10/60 batch 50/142 | loss=1.2385
+744.6s 348 [Heartbeat] Ep 10/60 batch 100/142 | loss=1.2356
+748.1s 349 Ep 10/60 (10.5s | lr=9.0e-04) | Loss: 1.2314 | Val RMSE: 0.5938 | Val RRMSE_t: 0.5764 | Val RRMSE_s: 0.3831 | Val CC: 0.8208 | Best: 10 | checkpoint OK
+751.6s 350 [Heartbeat] Ep 11/60 batch 50/142 | loss=1.2220
+755.1s 351 [Heartbeat] Ep 11/60 batch 100/142 | loss=1.2224
+758.6s 352 Ep 11/60 (10.5s | lr=9.0e-04) | Loss: 1.2217 | Val RMSE: 0.5911 | Val RRMSE_t: 0.5797 | Val RRMSE_s: 0.4150 | Val CC: 0.8150 | Best: 10 | checkpoint OK
+762.1s 353 [Heartbeat] Ep 12/60 batch 50/142 | loss=1.2174
+765.6s 354 [Heartbeat] Ep 12/60 batch 100/142 | loss=1.2134
+769.2s 355 Ep 12/60 (10.6s | lr=9.0e-04) | Loss: 1.2118 | Val RMSE: 0.5857 | Val RRMSE_t: 0.5701 | Val RRMSE_s: 0.3846 | Val CC: 0.8221 | Best: 12 | checkpoint OK
+772.7s 356 [Heartbeat] Ep 13/60 batch 50/142 | loss=1.2078
+776.2s 357 [Heartbeat] Ep 13/60 batch 100/142 | loss=1.2039
+779.7s 358 Ep 13/60 (10.5s | lr=9.0e-04) | Loss: 1.2029 | Val RMSE: 0.5831 | Val RRMSE_t: 0.5693 | Val RRMSE_s: 0.3953 | Val CC: 0.8213 | Best: 13 | checkpoint OK
+783.2s 359 [Heartbeat] Ep 14/60 batch 50/142 | loss=1.1948
+786.7s 360 [Heartbeat] Ep 14/60 batch 100/142 | loss=1.1949
+790.2s 361 Ep 14/60 (10.5s | lr=9.0e-04) | Loss: 1.1933 | Val RMSE: 0.5834 | Val RRMSE_t: 0.5703 | Val RRMSE_s: 0.4000 | Val CC: 0.8203 | Best: 13 | checkpoint OK
+793.7s 362 [Heartbeat] Ep 15/60 batch 50/142 | loss=1.1936
+797.2s 363 [Heartbeat] Ep 15/60 batch 100/142 | loss=1.1890
+800.7s 364 Ep 15/60 (10.5s | lr=9.0e-04) | Loss: 1.1863 | Val RMSE: 0.5871 | Val RRMSE_t: 0.5726 | Val RRMSE_s: 0.3903 | Val CC: 0.8187 | Best: 13 | checkpoint OK
+804.2s 365 [Heartbeat] Ep 16/60 batch 50/142 | loss=1.1826
+807.6s 366 [Heartbeat] Ep 16/60 batch 100/142 | loss=1.1811
+811.2s 367 Ep 16/60 (10.5s | lr=9.0e-04) | Loss: 1.1787 | Val RMSE: 0.5831 | Val RRMSE_t: 0.5678 | Val RRMSE_s: 0.3812 | Val CC: 0.8228 | Best: 16 | checkpoint OK
+814.7s 368 [Heartbeat] Ep 17/60 batch 50/142 | loss=1.1725
+818.2s 369 [Heartbeat] Ep 17/60 batch 100/142 | loss=1.1737
+821.7s 370 Ep 17/60 (10.5s | lr=9.0e-04) | Loss: 1.1720 | Val RMSE: 0.5830 | Val RRMSE_t: 0.5675 | Val RRMSE_s: 0.3808 | Val CC: 0.8228 | Best: 17 | checkpoint OK
+825.1s 371 [Heartbeat] Ep 18/60 batch 50/142 | loss=1.1632
+828.6s 372 [Heartbeat] Ep 18/60 batch 100/142 | loss=1.1632
+832.2s 373 Ep 18/60 (10.5s | lr=9.0e-04) | Loss: 1.1632 | Val RMSE: 0.5826 | Val RRMSE_t: 0.5683 | Val RRMSE_s: 0.3889 | Val CC: 0.8212 | Best: 17 | checkpoint OK
+835.6s 374 [Heartbeat] Ep 19/60 batch 50/142 | loss=1.1558
+839.1s 375 [Heartbeat] Ep 19/60 batch 100/142 | loss=1.1555
+842.7s 376 Ep 19/60 (10.5s | lr=9.0e-04) | Loss: 1.1565 | Val RMSE: 0.5851 | Val RRMSE_t: 0.5721 | Val RRMSE_s: 0.3990 | Val CC: 0.8178 | Best: 17 | checkpoint OK
+846.1s 377 [Heartbeat] Ep 20/60 batch 50/142 | loss=1.1537
+849.6s 378 [Heartbeat] Ep 20/60 batch 100/142 | loss=1.1533
+853.1s 379 Ep 20/60 (10.5s | lr=9.0e-04) | Loss: 1.1521 | Val RMSE: 0.5840 | Val RRMSE_t: 0.5683 | Val RRMSE_s: 0.3819 | Val CC: 0.8221 | Best: 17 | checkpoint OK
+856.6s 380 [Heartbeat] Ep 21/60 batch 50/142 | loss=1.1446
+860.1s 381 [Heartbeat] Ep 21/60 batch 100/142 | loss=1.1459
+863.7s 382 Ep 21/60 (10.5s | lr=9.0e-04) | Loss: 1.1451 | Val RMSE: 0.5906 | Val RRMSE_t: 0.5785 | Val RRMSE_s: 0.4062 | Val CC: 0.8141 | Best: 17 | checkpoint OK
+867.2s 383 [Heartbeat] Ep 22/60 batch 50/142 | loss=1.1409
+870.7s 384 [Heartbeat] Ep 22/60 batch 100/142 | loss=1.1398
+874.3s 385 Ep 22/60 (10.6s | lr=4.5e-04) | Loss: 1.1404 | Val RMSE: 0.5847 | Val RRMSE_t: 0.5697 | Val RRMSE_s: 0.3836 | Val CC: 0.8204 | Best: 17 | checkpoint OK
+877.8s 386 [Heartbeat] Ep 23/60 batch 50/142 | loss=1.1312
+881.3s 387 [Heartbeat] Ep 23/60 batch 100/142 | loss=1.1297
+884.9s 388 Ep 23/60 (10.7s | lr=4.5e-04) | Loss: 1.1290 | Val RMSE: 0.5842 | Val RRMSE_t: 0.5688 | Val RRMSE_s: 0.3826 | Val CC: 0.8214 | Best: 17 | checkpoint OK
+888.5s 389 [Heartbeat] Ep 24/60 batch 50/142 | loss=1.1264
+892.0s 390 [Heartbeat] Ep 24/60 batch 100/142 | loss=1.1262
+895.5s 391 Ep 24/60 (10.6s | lr=4.5e-04) | Loss: 1.1251 | Val RMSE: 0.5886 | Val RRMSE_t: 0.5757 | Val RRMSE_s: 0.4021 | Val CC: 0.8149 | Best: 17 | checkpoint OK
+899.0s 392 [Heartbeat] Ep 25/60 batch 50/142 | loss=1.1233
+902.6s 393 [Heartbeat] Ep 25/60 batch 100/142 | loss=1.1213
+906.1s 394 Ep 25/60 (10.5s | lr=4.5e-04) | Loss: 1.1220 | Val RMSE: 0.5887 | Val RRMSE_t: 0.5759 | Val RRMSE_s: 0.4017 | Val CC: 0.8147 | Best: 17 | checkpoint OK
+909.5s 395 [Heartbeat] Ep 26/60 batch 50/142 | loss=1.1195
+913.0s 396 [Heartbeat] Ep 26/60 batch 100/142 | loss=1.1185
+916.5s 397 Ep 26/60 (10.5s | lr=4.5e-04) | Loss: 1.1181 | Val RMSE: 0.5884 | Val RRMSE_t: 0.5750 | Val RRMSE_s: 0.3994 | Val CC: 0.8156 | Best: 17 | checkpoint OK
+920.0s 398 [Heartbeat] Ep 27/60 batch 50/142 | loss=1.1123
+923.5s 399 [Heartbeat] Ep 27/60 batch 100/142 | loss=1.1127
+927.0s 400 Ep 27/60 (10.5s | lr=2.2e-04) | Loss: 1.1149 | Val RMSE: 0.5895 | Val RRMSE_t: 0.5767 | Val RRMSE_s: 0.4033 | Val CC: 0.8140 | Best: 17 | checkpoint OK
+930.5s 401 [Heartbeat] Ep 28/60 batch 50/142 | loss=1.1075
+934.0s 402 [Heartbeat] Ep 28/60 batch 100/142 | loss=1.1093
+937.6s 403 Ep 28/60 (10.6s | lr=2.2e-04) | Loss: 1.1090 | Val RMSE: 0.5860 | Val RRMSE_t: 0.5713 | Val RRMSE_s: 0.3869 | Val CC: 0.8188 | Best: 17 | checkpoint OK
+941.1s 404 [Heartbeat] Ep 29/60 batch 50/142 | loss=1.1095
+944.5s 405 [Heartbeat] Ep 29/60 batch 100/142 | loss=1.1067
+948.1s 406 Ep 29/60 (10.5s | lr=2.2e-04) | Loss: 1.1061 | Val RMSE: 0.5857 | Val RRMSE_t: 0.5710 | Val RRMSE_s: 0.3874 | Val CC: 0.8187 | Best: 17 | checkpoint OK
+951.6s 407 [Heartbeat] Ep 30/60 batch 50/142 | loss=1.1057
+955.1s 408 [Heartbeat] Ep 30/60 batch 100/142 | loss=1.1045
+958.7s 409 Ep 30/60 (10.6s | lr=2.2e-04) | Loss: 1.1036 | Val RMSE: 0.5866 | Val RRMSE_t: 0.5719 | Val RRMSE_s: 0.3875 | Val CC: 0.8182 | Best: 17 | checkpoint OK
+962.3s 410 [Heartbeat] Ep 31/60 batch 50/142 | loss=1.0993
+965.8s 411 [Heartbeat] Ep 31/60 batch 100/142 | loss=1.1041
+969.4s 412 Ep 31/60 (10.7s | lr=2.2e-04) | Loss: 1.1030 | Val RMSE: 0.5875 | Val RRMSE_t: 0.5733 | Val RRMSE_s: 0.3922 | Val CC: 0.8167 | Best: 17 | checkpoint OK
+972.9s 413 [Heartbeat] Ep 32/60 batch 50/142 | loss=1.0963
+976.4s 414 [Heartbeat] Ep 32/60 batch 100/142 | loss=1.1009
+979.9s 415 Ep 32/60 (10.6s | lr=1.1e-04) | Loss: 1.1018 | Val RMSE: 0.5871 | Val RRMSE_t: 0.5725 | Val RRMSE_s: 0.3863 | Val CC: 0.8179 | Best: 17 | checkpoint OK
+983.5s 416 [Heartbeat] Ep 33/60 batch 50/142 | loss=1.0982
+987.0s 417 [Heartbeat] Ep 33/60 batch 100/142 | loss=1.0972
+990.6s 418 Ep 33/60 (10.6s | lr=1.1e-04) | Loss: 1.0985 | Val RMSE: 0.5870 | Val RRMSE_t: 0.5730 | Val RRMSE_s: 0.3921 | Val CC: 0.8168 | Best: 17 | checkpoint OK
+990.6s 419 [Early Stopping] Best epoch 17; tidak membaik 16 epoch.
+990.7s 420 [TEST PNG] EMG | Raster: mulai evaluasi 10 SNR
+991.6s 421 [TEST PNG] SNR -7 dB OK | RRMSE_t=0.7298
+992.4s 422 [TEST PNG] SNR -6 dB OK | RRMSE_t=0.6850
+993.3s 423 [TEST PNG] SNR -5 dB OK | RRMSE_t=0.6455
+994.2s 424 [TEST PNG] SNR -4 dB OK | RRMSE_t=0.6103
+995.1s 425 [TEST PNG] SNR -3 dB OK | RRMSE_t=0.5783
+995.9s 426 [TEST PNG] SNR -2 dB OK | RRMSE_t=0.5487
+996.8s 427 [TEST PNG] SNR -1 dB OK | RRMSE_t=0.5207
+997.6s 428 [TEST PNG] SNR +0 dB OK | RRMSE_t=0.4939
+998.5s 429 [TEST PNG] SNR +1 dB OK | RRMSE_t=0.4680
+999.3s 430 [TEST PNG] SNR +2 dB OK | RRMSE_t=0.4430
+999.3s 431 --> SELESAI [EMG | Raster] Best Ep=17 | Mean RMSE=0.5805 | Mean RRMSE_t=0.5723 | Mean RRMSE_s=0.3898 | Mean CC=0.8192 | Mean ΔSNR=+7.5824 dB | 6.0 menit
+999.5s 432 
+999.5s 433 === JOB 5/6: EMG / Morton / Z-Order ===
+999.5s 434 
+999.5s 435 >>> [EMG | Morton / Z-Order (32x32)] Training (Max 60 Ep, Patience=16, batch=256)
+999.5s 436 Menyiapkan vektor equivalent (tanpa cache grid raksasa)...
+999.6s 437 Siap training | device=cuda | GPU aktif=2 | cache vektor=149.9 MiB
+1003.1s 438 [Heartbeat] Ep 1/60 batch 50/142 | loss=14.0248
+1006.6s 439 [Heartbeat] Ep 1/60 batch 100/142 | loss=8.1208
+1010.1s 440 Ep  1/60 (10.5s | lr=3.9e-04) | Loss: 6.2800 | Val RMSE: 0.7524 | Val RRMSE_t: 0.7414 | Val RRMSE_s: 0.5491 | Val CC: 0.6948 | Best: 1 | checkpoint OK
+1013.6s 441 [Heartbeat] Ep 2/60 batch 50/142 | loss=1.7705
+1017.2s 442 [Heartbeat] Ep 2/60 batch 100/142 | loss=1.7134
+1020.7s 443 Ep  2/60 (10.6s | lr=5.6e-04) | Loss: 1.6649 | Val RMSE: 0.6707 | Val RRMSE_t: 0.6568 | Val RRMSE_s: 0.4482 | Val CC: 0.7653 | Best: 2 | checkpoint OK
+1024.2s 444 [Heartbeat] Ep 3/60 batch 50/142 | loss=1.5004
+1027.8s 445 [Heartbeat] Ep 3/60 batch 100/142 | loss=1.4839
+1031.4s 446 Ep  3/60 (10.7s | lr=7.3e-04) | Loss: 1.4692 | Val RMSE: 0.6374 | Val RRMSE_t: 0.6257 | Val RRMSE_s: 0.4317 | Val CC: 0.7863 | Best: 3 | checkpoint OK
+1034.9s 447 [Heartbeat] Ep 4/60 batch 50/142 | loss=1.4199
+1038.5s 448 [Heartbeat] Ep 4/60 batch 100/142 | loss=1.4144
+1042.1s 449 Ep  4/60 (10.7s | lr=9.0e-04) | Loss: 1.4072 | Val RMSE: 0.6277 | Val RRMSE_t: 0.6163 | Val RRMSE_s: 0.4275 | Val CC: 0.7924 | Best: 4 | checkpoint OK
+1045.6s 450 [Heartbeat] Ep 5/60 batch 50/142 | loss=1.3854
+1049.2s 451 [Heartbeat] Ep 5/60 batch 100/142 | loss=1.3793
+1052.8s 452 Ep  5/60 (10.7s | lr=9.0e-04) | Loss: 1.3749 | Val RMSE: 0.6274 | Val RRMSE_t: 0.6131 | Val RRMSE_s: 0.4175 | Val CC: 0.7970 | Best: 5 | checkpoint OK
+1056.3s 453 [Heartbeat] Ep 6/60 batch 50/142 | loss=1.3552
+1059.9s 454 [Heartbeat] Ep 6/60 batch 100/142 | loss=1.3537
+1063.5s 455 Ep  6/60 (10.7s | lr=9.0e-04) | Loss: 1.3522 | Val RMSE: 0.6198 | Val RRMSE_t: 0.6053 | Val RRMSE_s: 0.4091 | Val CC: 0.8013 | Best: 6 | checkpoint OK
+1067.1s 456 [Heartbeat] Ep 7/60 batch 50/142 | loss=1.3372
+1070.6s 457 [Heartbeat] Ep 7/60 batch 100/142 | loss=1.3370
+1074.2s 458 Ep  7/60 (10.7s | lr=9.0e-04) | Loss: 1.3373 | Val RMSE: 0.6151 | Val RRMSE_t: 0.6011 | Val RRMSE_s: 0.4112 | Val CC: 0.8039 | Best: 7 | checkpoint OK
+1077.7s 459 [Heartbeat] Ep 8/60 batch 50/142 | loss=1.3281
+1081.3s 460 [Heartbeat] Ep 8/60 batch 100/142 | loss=1.3273
+1084.9s 461 Ep  8/60 (10.7s | lr=9.0e-04) | Loss: 1.3240 | Val RMSE: 0.6249 | Val RRMSE_t: 0.6085 | Val RRMSE_s: 0.4053 | Val CC: 0.8055 | Best: 7 | checkpoint OK
+1088.3s 462 [Heartbeat] Ep 9/60 batch 50/142 | loss=1.3161
+1091.8s 463 [Heartbeat] Ep 9/60 batch 100/142 | loss=1.3145
+1095.4s 464 Ep  9/60 (10.5s | lr=9.0e-04) | Loss: 1.3131 | Val RMSE: 0.6060 | Val RRMSE_t: 0.5960 | Val RRMSE_s: 0.4224 | Val CC: 0.8055 | Best: 9 | checkpoint OK
+1098.9s 465 [Heartbeat] Ep 10/60 batch 50/142 | loss=1.3080
+1102.4s 466 [Heartbeat] Ep 10/60 batch 100/142 | loss=1.3054
+1106.0s 467 Ep 10/60 (10.6s | lr=9.0e-04) | Loss: 1.3017 | Val RMSE: 0.6142 | Val RRMSE_t: 0.5979 | Val RRMSE_s: 0.3983 | Val CC: 0.8079 | Best: 9 | checkpoint OK
+1109.5s 468 [Heartbeat] Ep 11/60 batch 50/142 | loss=1.2930
+1113.0s 469 [Heartbeat] Ep 11/60 batch 100/142 | loss=1.2928
+1116.5s 470 Ep 11/60 (10.6s | lr=9.0e-04) | Loss: 1.2923 | Val RMSE: 0.6039 | Val RRMSE_t: 0.5904 | Val RRMSE_s: 0.4066 | Val CC: 0.8105 | Best: 11 | checkpoint OK
+1120.0s 471 [Heartbeat] Ep 12/60 batch 50/142 | loss=1.2868
+1123.5s 472 [Heartbeat] Ep 12/60 batch 100/142 | loss=1.2840
+1127.1s 473 Ep 12/60 (10.6s | lr=9.0e-04) | Loss: 1.2830 | Val RMSE: 0.5995 | Val RRMSE_t: 0.5882 | Val RRMSE_s: 0.4147 | Val CC: 0.8112 | Best: 12 | checkpoint OK
+1130.6s 474 [Heartbeat] Ep 13/60 batch 50/142 | loss=1.2811
+1134.1s 475 [Heartbeat] Ep 13/60 batch 100/142 | loss=1.2762
+1137.7s 476 Ep 13/60 (10.6s | lr=9.0e-04) | Loss: 1.2747 | Val RMSE: 0.6006 | Val RRMSE_t: 0.5884 | Val RRMSE_s: 0.4106 | Val CC: 0.8112 | Best: 12 | checkpoint OK
+1141.2s 477 [Heartbeat] Ep 14/60 batch 50/142 | loss=1.2684
+1144.6s 478 [Heartbeat] Ep 14/60 batch 100/142 | loss=1.2676
+1148.2s 479 Ep 14/60 (10.5s | lr=9.0e-04) | Loss: 1.2667 | Val RMSE: 0.6027 | Val RRMSE_t: 0.5929 | Val RRMSE_s: 0.4258 | Val CC: 0.8072 | Best: 12 | checkpoint OK
+1151.6s 480 [Heartbeat] Ep 15/60 batch 50/142 | loss=1.2676
+1155.1s 481 [Heartbeat] Ep 15/60 batch 100/142 | loss=1.2610
+1158.6s 482 Ep 15/60 (10.4s | lr=9.0e-04) | Loss: 1.2581 | Val RMSE: 0.5995 | Val RRMSE_t: 0.5888 | Val RRMSE_s: 0.4201 | Val CC: 0.8114 | Best: 12 | checkpoint OK
+1162.1s 483 [Heartbeat] Ep 16/60 batch 50/142 | loss=1.2567
+1165.5s 484 [Heartbeat] Ep 16/60 batch 100/142 | loss=1.2542
+1169.1s 485 Ep 16/60 (10.5s | lr=9.0e-04) | Loss: 1.2509 | Val RMSE: 0.6065 | Val RRMSE_t: 0.5910 | Val RRMSE_s: 0.3904 | Val CC: 0.8121 | Best: 12 | checkpoint OK
+1172.5s 486 [Heartbeat] Ep 17/60 batch 50/142 | loss=1.2445
+1176.0s 487 [Heartbeat] Ep 17/60 batch 100/142 | loss=1.2450
+1179.6s 488 Ep 17/60 (10.5s | lr=9.0e-04) | Loss: 1.2437 | Val RMSE: 0.6009 | Val RRMSE_t: 0.5864 | Val RRMSE_s: 0.3956 | Val CC: 0.8129 | Best: 17 | checkpoint OK
+1183.0s 489 [Heartbeat] Ep 18/60 batch 50/142 | loss=1.2334
+1186.5s 490 [Heartbeat] Ep 18/60 batch 100/142 | loss=1.2335
+1190.0s 491 Ep 18/60 (10.5s | lr=9.0e-04) | Loss: 1.2353 | Val RMSE: 0.5963 | Val RRMSE_t: 0.5854 | Val RRMSE_s: 0.4134 | Val CC: 0.8121 | Best: 18 | checkpoint OK
+1193.5s 492 [Heartbeat] Ep 19/60 batch 50/142 | loss=1.2300
+1197.0s 493 [Heartbeat] Ep 19/60 batch 100/142 | loss=1.2279
+1200.5s 494 Ep 19/60 (10.5s | lr=9.0e-04) | Loss: 1.2285 | Val RMSE: 0.5948 | Val RRMSE_t: 0.5837 | Val RRMSE_s: 0.4132 | Val CC: 0.8136 | Best: 19 | checkpoint OK
+1204.0s 495 [Heartbeat] Ep 20/60 batch 50/142 | loss=1.2257
+1207.5s 496 [Heartbeat] Ep 20/60 batch 100/142 | loss=1.2228
+1211.1s 497 Ep 20/60 (10.5s | lr=9.0e-04) | Loss: 1.2215 | Val RMSE: 0.5952 | Val RRMSE_t: 0.5835 | Val RRMSE_s: 0.4096 | Val CC: 0.8134 | Best: 20 | checkpoint OK
+1214.5s 498 [Heartbeat] Ep 21/60 batch 50/142 | loss=1.2195
+1218.0s 499 [Heartbeat] Ep 21/60 batch 100/142 | loss=1.2183
+1221.5s 500 Ep 21/60 (10.5s | lr=9.0e-04) | Loss: 1.2165 | Val RMSE: 0.5925 | Val RRMSE_t: 0.5817 | Val RRMSE_s: 0.4107 | Val CC: 0.8144 | Best: 21 | checkpoint OK
+1225.0s 501 [Heartbeat] Ep 22/60 batch 50/142 | loss=1.2094
+1228.5s 502 [Heartbeat] Ep 22/60 batch 100/142 | loss=1.2074
+1232.1s 503 Ep 22/60 (10.6s | lr=9.0e-04) | Loss: 1.2079 | Val RMSE: 0.5977 | Val RRMSE_t: 0.5862 | Val RRMSE_s: 0.4113 | Val CC: 0.8113 | Best: 21 | checkpoint OK
+1235.6s 504 [Heartbeat] Ep 23/60 batch 50/142 | loss=1.2043
+1239.2s 505 [Heartbeat] Ep 23/60 batch 100/142 | loss=1.2029
+1242.7s 506 Ep 23/60 (10.6s | lr=9.0e-04) | Loss: 1.2019 | Val RMSE: 0.6051 | Val RRMSE_t: 0.5900 | Val RRMSE_s: 0.3952 | Val CC: 0.8135 | Best: 21 | checkpoint OK
+1246.2s 507 [Heartbeat] Ep 24/60 batch 50/142 | loss=1.1995
+1249.8s 508 [Heartbeat] Ep 24/60 batch 100/142 | loss=1.1993
+1253.4s 509 Ep 24/60 (10.7s | lr=9.0e-04) | Loss: 1.1985 | Val RMSE: 0.6044 | Val RRMSE_t: 0.5910 | Val RRMSE_s: 0.4021 | Val CC: 0.8097 | Best: 21 | checkpoint OK
+1257.0s 510 [Heartbeat] Ep 25/60 batch 50/142 | loss=1.1925
+1260.5s 511 [Heartbeat] Ep 25/60 batch 100/142 | loss=1.1914
+1264.1s 512 Ep 25/60 (10.7s | lr=9.0e-04) | Loss: 1.1932 | Val RMSE: 0.5960 | Val RRMSE_t: 0.5853 | Val RRMSE_s: 0.4129 | Val CC: 0.8111 | Best: 21 | checkpoint OK
+1267.6s 513 [Heartbeat] Ep 26/60 batch 50/142 | loss=1.1870
+1271.1s 514 [Heartbeat] Ep 26/60 batch 100/142 | loss=1.1853
+1274.6s 515 Ep 26/60 (10.5s | lr=4.5e-04) | Loss: 1.1853 | Val RMSE: 0.6022 | Val RRMSE_t: 0.5884 | Val RRMSE_s: 0.3996 | Val CC: 0.8118 | Best: 21 | checkpoint OK
+1278.1s 516 [Heartbeat] Ep 27/60 batch 50/142 | loss=1.1735
+1281.5s 517 [Heartbeat] Ep 27/60 batch 100/142 | loss=1.1727
+1285.0s 518 Ep 27/60 (10.5s | lr=4.5e-04) | Loss: 1.1752 | Val RMSE: 0.6000 | Val RRMSE_t: 0.5898 | Val RRMSE_s: 0.4225 | Val CC: 0.8079 | Best: 21 | checkpoint OK
+1288.5s 519 [Heartbeat] Ep 28/60 batch 50/142 | loss=1.1693
+1292.0s 520 [Heartbeat] Ep 28/60 batch 100/142 | loss=1.1717
+1295.6s 521 Ep 28/60 (10.5s | lr=4.5e-04) | Loss: 1.1705 | Val RMSE: 0.5970 | Val RRMSE_t: 0.5851 | Val RRMSE_s: 0.4064 | Val CC: 0.8115 | Best: 21 | checkpoint OK
+1299.1s 522 [Heartbeat] Ep 29/60 batch 50/142 | loss=1.1704
+1302.6s 523 [Heartbeat] Ep 29/60 batch 100/142 | loss=1.1674
+1306.2s 524 Ep 29/60 (10.6s | lr=4.5e-04) | Loss: 1.1667 | Val RMSE: 0.5969 | Val RRMSE_t: 0.5859 | Val RRMSE_s: 0.4131 | Val CC: 0.8107 | Best: 21 | checkpoint OK
+1309.7s 525 [Heartbeat] Ep 30/60 batch 50/142 | loss=1.1641
+1313.2s 526 [Heartbeat] Ep 30/60 batch 100/142 | loss=1.1636
+1316.8s 527 Ep 30/60 (10.6s | lr=4.5e-04) | Loss: 1.1625 | Val RMSE: 0.5995 | Val RRMSE_t: 0.5859 | Val RRMSE_s: 0.3951 | Val CC: 0.8119 | Best: 21 | checkpoint OK
+1320.2s 528 [Heartbeat] Ep 31/60 batch 50/142 | loss=1.1566
+1323.8s 529 [Heartbeat] Ep 31/60 batch 100/142 | loss=1.1610
+1327.3s 530 Ep 31/60 (10.6s | lr=2.2e-04) | Loss: 1.1590 | Val RMSE: 0.6001 | Val RRMSE_t: 0.5882 | Val RRMSE_s: 0.4073 | Val CC: 0.8098 | Best: 21 | checkpoint OK
+1330.8s 531 [Heartbeat] Ep 32/60 batch 50/142 | loss=1.1502
+1334.3s 532 [Heartbeat] Ep 32/60 batch 100/142 | loss=1.1531
+1337.9s 533 Ep 32/60 (10.5s | lr=2.2e-04) | Loss: 1.1534 | Val RMSE: 0.6023 | Val RRMSE_t: 0.5893 | Val RRMSE_s: 0.4006 | Val CC: 0.8096 | Best: 21 | checkpoint OK
+1341.4s 534 [Heartbeat] Ep 33/60 batch 50/142 | loss=1.1512
+1344.8s 535 [Heartbeat] Ep 33/60 batch 100/142 | loss=1.1498
+1348.4s 536 Ep 33/60 (10.5s | lr=2.2e-04) | Loss: 1.1513 | Val RMSE: 0.5997 | Val RRMSE_t: 0.5873 | Val RRMSE_s: 0.4048 | Val CC: 0.8100 | Best: 21 | checkpoint OK
+1351.9s 537 [Heartbeat] Ep 34/60 batch 50/142 | loss=1.1504
+1355.3s 538 [Heartbeat] Ep 34/60 batch 100/142 | loss=1.1503
+1358.9s 539 Ep 34/60 (10.5s | lr=2.2e-04) | Loss: 1.1489 | Val RMSE: 0.6017 | Val RRMSE_t: 0.5890 | Val RRMSE_s: 0.4034 | Val CC: 0.8094 | Best: 21 | checkpoint OK
+1362.4s 540 [Heartbeat] Ep 35/60 batch 50/142 | loss=1.1494
+1365.9s 541 [Heartbeat] Ep 35/60 batch 100/142 | loss=1.1474
+1369.4s 542 Ep 35/60 (10.5s | lr=2.2e-04) | Loss: 1.1477 | Val RMSE: 0.6013 | Val RRMSE_t: 0.5895 | Val RRMSE_s: 0.4109 | Val CC: 0.8080 | Best: 21 | checkpoint OK
+1372.9s 543 [Heartbeat] Ep 36/60 batch 50/142 | loss=1.1489
+1376.4s 544 [Heartbeat] Ep 36/60 batch 100/142 | loss=1.1484
+1379.9s 545 Ep 36/60 (10.5s | lr=1.1e-04) | Loss: 1.1463 | Val RMSE: 0.5989 | Val RRMSE_t: 0.5863 | Val RRMSE_s: 0.4024 | Val CC: 0.8111 | Best: 21 | checkpoint OK
+1383.4s 546 [Heartbeat] Ep 37/60 batch 50/142 | loss=1.1395
+1386.9s 547 [Heartbeat] Ep 37/60 batch 100/142 | loss=1.1410
+1390.4s 548 Ep 37/60 (10.5s | lr=1.1e-04) | Loss: 1.1431 | Val RMSE: 0.6004 | Val RRMSE_t: 0.5880 | Val RRMSE_s: 0.4049 | Val CC: 0.8094 | Best: 21 | checkpoint OK
+1390.4s 549 [Early Stopping] Best epoch 21; tidak membaik 16 epoch.
+1390.6s 550 [TEST PNG] EMG | Morton / Z-Order: mulai evaluasi 10 SNR
+1391.4s 551 [TEST PNG] SNR -7 dB OK | RRMSE_t=0.7458
+1392.2s 552 [TEST PNG] SNR -6 dB OK | RRMSE_t=0.7019
+1393.0s 553 [TEST PNG] SNR -5 dB OK | RRMSE_t=0.6634
+1393.8s 554 [TEST PNG] SNR -4 dB OK | RRMSE_t=0.6295
+1394.7s 555 [TEST PNG] SNR -3 dB OK | RRMSE_t=0.5992
+1395.5s 556 [TEST PNG] SNR -2 dB OK | RRMSE_t=0.5720
+1396.3s 557 [TEST PNG] SNR -1 dB OK | RRMSE_t=0.5472
+1397.1s 558 [TEST PNG] SNR +0 dB OK | RRMSE_t=0.5244
+1398.0s 559 [TEST PNG] SNR +1 dB OK | RRMSE_t=0.5034
+1398.8s 560 [TEST PNG] SNR +2 dB OK | RRMSE_t=0.4838
+1398.8s 561 --> SELESAI [EMG | Morton / Z-Order] Best Ep=21 | Mean RMSE=0.6025 | Mean RRMSE_t=0.5971 | Mean RRMSE_s=0.4222 | Mean CC=0.8033 | Mean ΔSNR=+7.1407 dB | 6.7 menit
+1399.0s 562 
+1399.0s 563 === JOB 6/6: EMG / Hilbert ===
+1399.0s 564 
+1399.0s 565 >>> [EMG | Hilbert (32x32)] Training (Max 60 Ep, Patience=16, batch=256)
+1399.0s 566 Menyiapkan vektor equivalent (tanpa cache grid raksasa)...
+1399.1s 567 Siap training | device=cuda | GPU aktif=2 | cache vektor=149.9 MiB
+1402.6s 568 [Heartbeat] Ep 1/60 batch 50/142 | loss=14.3091
+1406.1s 569 [Heartbeat] Ep 1/60 batch 100/142 | loss=8.2352
+1409.6s 570 Ep  1/60 (10.5s | lr=3.9e-04) | Loss: 6.3444 | Val RMSE: 0.7574 | Val RRMSE_t: 0.7445 | Val RRMSE_s: 0.5434 | Val CC: 0.6974 | Best: 1 | checkpoint OK
+1413.0s 571 [Heartbeat] Ep 2/60 batch 50/142 | loss=1.7597
+1416.5s 572 [Heartbeat] Ep 2/60 batch 100/142 | loss=1.7195
+1420.1s 573 Ep  2/60 (10.5s | lr=5.6e-04) | Loss: 1.6816 | Val RMSE: 0.6995 | Val RRMSE_t: 0.6849 | Val RRMSE_s: 0.4734 | Val CC: 0.7466 | Best: 2 | checkpoint OK
+1423.6s 574 [Heartbeat] Ep 3/60 batch 50/142 | loss=1.5518
+1427.1s 575 [Heartbeat] Ep 3/60 batch 100/142 | loss=1.5363
+1430.7s 576 Ep  3/60 (10.6s | lr=7.3e-04) | Loss: 1.5222 | Val RMSE: 0.6659 | Val RRMSE_t: 0.6557 | Val RRMSE_s: 0.4660 | Val CC: 0.7651 | Best: 3 | checkpoint OK
+1434.2s 577 [Heartbeat] Ep 4/60 batch 50/142 | loss=1.4735
+1437.6s 578 [Heartbeat] Ep 4/60 batch 100/142 | loss=1.4668
+1441.2s 579 Ep  4/60 (10.6s | lr=9.0e-04) | Loss: 1.4585 | Val RMSE: 0.6619 | Val RRMSE_t: 0.6458 | Val RRMSE_s: 0.4301 | Val CC: 0.7780 | Best: 4 | checkpoint OK
+1444.7s 580 [Heartbeat] Ep 5/60 batch 50/142 | loss=1.4315
+1448.2s 581 [Heartbeat] Ep 5/60 batch 100/142 | loss=1.4230
+1451.7s 582 Ep  5/60 (10.5s | lr=9.0e-04) | Loss: 1.4177 | Val RMSE: 0.6310 | Val RRMSE_t: 0.6214 | Val RRMSE_s: 0.4429 | Val CC: 0.7890 | Best: 5 | checkpoint OK
+1455.2s 583 [Heartbeat] Ep 6/60 batch 50/142 | loss=1.3983
+1458.7s 584 [Heartbeat] Ep 6/60 batch 100/142 | loss=1.3948
+1462.2s 585 Ep  6/60 (10.5s | lr=9.0e-04) | Loss: 1.3915 | Val RMSE: 0.6395 | Val RRMSE_t: 0.6232 | Val RRMSE_s: 0.4179 | Val CC: 0.7918 | Best: 5 | checkpoint OK
+1465.7s 586 [Heartbeat] Ep 7/60 batch 50/142 | loss=1.3748
+1469.1s 587 [Heartbeat] Ep 7/60 batch 100/142 | loss=1.3728
+1472.7s 588 Ep  7/60 (10.4s | lr=9.0e-04) | Loss: 1.3720 | Val RMSE: 0.6237 | Val RRMSE_t: 0.6113 | Val RRMSE_s: 0.4190 | Val CC: 0.7958 | Best: 7 | checkpoint OK
+1476.1s 589 [Heartbeat] Ep 8/60 batch 50/142 | loss=1.3620
+1479.6s 590 [Heartbeat] Ep 8/60 batch 100/142 | loss=1.3600
+1483.1s 591 Ep  8/60 (10.5s | lr=9.0e-04) | Loss: 1.3555 | Val RMSE: 0.6200 | Val RRMSE_t: 0.6064 | Val RRMSE_s: 0.4111 | Val CC: 0.8002 | Best: 8 | checkpoint OK
+1486.6s 592 [Heartbeat] Ep 9/60 batch 50/142 | loss=1.3472
+1490.1s 593 [Heartbeat] Ep 9/60 batch 100/142 | loss=1.3446
+1493.6s 594 Ep  9/60 (10.5s | lr=9.0e-04) | Loss: 1.3426 | Val RMSE: 0.6148 | Val RRMSE_t: 0.6051 | Val RRMSE_s: 0.4295 | Val CC: 0.7996 | Best: 9 | checkpoint OK
+1497.1s 595 [Heartbeat] Ep 10/60 batch 50/142 | loss=1.3345
+1500.6s 596 [Heartbeat] Ep 10/60 batch 100/142 | loss=1.3337
+1504.1s 597 Ep 10/60 (10.5s | lr=9.0e-04) | Loss: 1.3298 | Val RMSE: 0.6176 | Val RRMSE_t: 0.6031 | Val RRMSE_s: 0.4078 | Val CC: 0.8031 | Best: 10 | checkpoint OK
+1507.6s 598 [Heartbeat] Ep 11/60 batch 50/142 | loss=1.3204
+1511.0s 599 [Heartbeat] Ep 11/60 batch 100/142 | loss=1.3208
+1514.5s 600 Ep 11/60 (10.4s | lr=9.0e-04) | Loss: 1.3210 | Val RMSE: 0.6079 | Val RRMSE_t: 0.5975 | Val RRMSE_s: 0.4231 | Val CC: 0.8049 | Best: 11 | checkpoint OK
+1518.0s 601 [Heartbeat] Ep 12/60 batch 50/142 | loss=1.3145
+1521.5s 602 [Heartbeat] Ep 12/60 batch 100/142 | loss=1.3121
+1525.1s 603 Ep 12/60 (10.5s | lr=9.0e-04) | Loss: 1.3108 | Val RMSE: 0.6089 | Val RRMSE_t: 0.5965 | Val RRMSE_s: 0.4115 | Val CC: 0.8062 | Best: 12 | checkpoint OK
+1528.5s 604 [Heartbeat] Ep 13/60 batch 50/142 | loss=1.3100
+1532.0s 605 [Heartbeat] Ep 13/60 batch 100/142 | loss=1.3070
+1535.5s 606 Ep 13/60 (10.4s | lr=9.0e-04) | Loss: 1.3047 | Val RMSE: 0.6040 | Val RRMSE_t: 0.5927 | Val RRMSE_s: 0.4146 | Val CC: 0.8078 | Best: 13 | checkpoint OK
+1539.0s 607 [Heartbeat] Ep 14/60 batch 50/142 | loss=1.2978
+1542.4s 608 [Heartbeat] Ep 14/60 batch 100/142 | loss=1.2983
+1545.9s 609 Ep 14/60 (10.4s | lr=9.0e-04) | Loss: 1.2969 | Val RMSE: 0.6066 | Val RRMSE_t: 0.5942 | Val RRMSE_s: 0.4072 | Val CC: 0.8073 | Best: 13 | checkpoint OK
+1549.4s 610 [Heartbeat] Ep 15/60 batch 50/142 | loss=1.2984
+1553.0s 611 [Heartbeat] Ep 15/60 batch 100/142 | loss=1.2917
+1556.5s 612 Ep 15/60 (10.5s | lr=9.0e-04) | Loss: 1.2887 | Val RMSE: 0.6057 | Val RRMSE_t: 0.5935 | Val RRMSE_s: 0.4078 | Val CC: 0.8082 | Best: 13 | checkpoint OK
+1560.0s 613 [Heartbeat] Ep 16/60 batch 50/142 | loss=1.2862
+1563.5s 614 [Heartbeat] Ep 16/60 batch 100/142 | loss=1.2844
+1567.0s 615 Ep 16/60 (10.5s | lr=9.0e-04) | Loss: 1.2815 | Val RMSE: 0.6069 | Val RRMSE_t: 0.5930 | Val RRMSE_s: 0.3979 | Val CC: 0.8097 | Best: 13 | checkpoint OK
+1570.5s 616 [Heartbeat] Ep 17/60 batch 50/142 | loss=1.2764
+1574.0s 617 [Heartbeat] Ep 17/60 batch 100/142 | loss=1.2773
+1577.5s 618 Ep 17/60 (10.4s | lr=9.0e-04) | Loss: 1.2767 | Val RMSE: 0.5999 | Val RRMSE_t: 0.5903 | Val RRMSE_s: 0.4214 | Val CC: 0.8099 | Best: 17 | checkpoint OK
+1580.9s 619 [Heartbeat] Ep 18/60 batch 50/142 | loss=1.2660
+1584.4s 620 [Heartbeat] Ep 18/60 batch 100/142 | loss=1.2668
+1587.9s 621 Ep 18/60 (10.4s | lr=9.0e-04) | Loss: 1.2676 | Val RMSE: 0.6027 | Val RRMSE_t: 0.5903 | Val RRMSE_s: 0.4057 | Val CC: 0.8096 | Best: 17 | checkpoint OK
+1591.4s 622 [Heartbeat] Ep 19/60 batch 50/142 | loss=1.2636
+1594.8s 623 [Heartbeat] Ep 19/60 batch 100/142 | loss=1.2624
+1598.4s 624 Ep 19/60 (10.5s | lr=9.0e-04) | Loss: 1.2627 | Val RMSE: 0.6033 | Val RRMSE_t: 0.5913 | Val RRMSE_s: 0.4102 | Val CC: 0.8104 | Best: 17 | checkpoint OK
+1601.8s 625 [Heartbeat] Ep 20/60 batch 50/142 | loss=1.2589
+1605.3s 626 [Heartbeat] Ep 20/60 batch 100/142 | loss=1.2581
+1608.9s 627 Ep 20/60 (10.5s | lr=9.0e-04) | Loss: 1.2556 | Val RMSE: 0.6037 | Val RRMSE_t: 0.5924 | Val RRMSE_s: 0.4176 | Val CC: 0.8095 | Best: 17 | checkpoint OK
+1612.5s 628 [Heartbeat] Ep 21/60 batch 50/142 | loss=1.2523
+1616.0s 629 [Heartbeat] Ep 21/60 batch 100/142 | loss=1.2519
+1619.6s 630 Ep 21/60 (10.7s | lr=9.0e-04) | Loss: 1.2508 | Val RMSE: 0.6047 | Val RRMSE_t: 0.5936 | Val RRMSE_s: 0.4163 | Val CC: 0.8078 | Best: 17 | checkpoint OK
+1623.1s 631 [Heartbeat] Ep 22/60 batch 50/142 | loss=1.2462
+1626.6s 632 [Heartbeat] Ep 22/60 batch 100/142 | loss=1.2436
+1630.2s 633 Ep 22/60 (10.6s | lr=9.0e-04) | Loss: 1.2442 | Val RMSE: 0.5992 | Val RRMSE_t: 0.5872 | Val RRMSE_s: 0.4060 | Val CC: 0.8120 | Best: 22 | checkpoint OK
+1633.7s 634 [Heartbeat] Ep 23/60 batch 50/142 | loss=1.2395
+1637.2s 635 [Heartbeat] Ep 23/60 batch 100/142 | loss=1.2388
+1640.7s 636 Ep 23/60 (10.6s | lr=9.0e-04) | Loss: 1.2384 | Val RMSE: 0.6057 | Val RRMSE_t: 0.5929 | Val RRMSE_s: 0.4011 | Val CC: 0.8091 | Best: 22 | checkpoint OK
+1644.2s 637 [Heartbeat] Ep 24/60 batch 50/142 | loss=1.2336
+1647.8s 638 [Heartbeat] Ep 24/60 batch 100/142 | loss=1.2323
+1651.3s 639 Ep 24/60 (10.6s | lr=9.0e-04) | Loss: 1.2326 | Val RMSE: 0.6111 | Val RRMSE_t: 0.5997 | Val RRMSE_s: 0.4144 | Val CC: 0.8024 | Best: 22 | checkpoint OK
+1654.7s 640 [Heartbeat] Ep 25/60 batch 50/142 | loss=1.2278
+1658.3s 641 [Heartbeat] Ep 25/60 batch 100/142 | loss=1.2259
+1661.8s 642 Ep 25/60 (10.5s | lr=9.0e-04) | Loss: 1.2267 | Val RMSE: 0.6027 | Val RRMSE_t: 0.5929 | Val RRMSE_s: 0.4188 | Val CC: 0.8065 | Best: 22 | checkpoint OK
+1665.3s 643 [Heartbeat] Ep 26/60 batch 50/142 | loss=1.2205
+1668.8s 644 [Heartbeat] Ep 26/60 batch 100/142 | loss=1.2184
+1672.3s 645 Ep 26/60 (10.5s | lr=9.0e-04) | Loss: 1.2188 | Val RMSE: 0.6154 | Val RRMSE_t: 0.6015 | Val RRMSE_s: 0.4008 | Val CC: 0.8058 | Best: 22 | checkpoint OK
+1675.8s 646 [Heartbeat] Ep 27/60 batch 50/142 | loss=1.2182
+1679.3s 647 [Heartbeat] Ep 27/60 batch 100/142 | loss=1.2163
+1682.9s 648 Ep 27/60 (10.6s | lr=4.5e-04) | Loss: 1.2200 | Val RMSE: 0.6036 | Val RRMSE_t: 0.5943 | Val RRMSE_s: 0.4250 | Val CC: 0.8059 | Best: 22 | checkpoint OK
+1686.4s 649 [Heartbeat] Ep 28/60 batch 50/142 | loss=1.2036
+1689.9s 650 [Heartbeat] Ep 28/60 batch 100/142 | loss=1.2054
+1693.5s 651 Ep 28/60 (10.6s | lr=4.5e-04) | Loss: 1.2046 | Val RMSE: 0.6008 | Val RRMSE_t: 0.5903 | Val RRMSE_s: 0.4131 | Val CC: 0.8084 | Best: 22 | checkpoint OK
+1697.0s 652 [Heartbeat] Ep 29/60 batch 50/142 | loss=1.2051
+1700.4s 653 [Heartbeat] Ep 29/60 batch 100/142 | loss=1.2012
+1704.0s 654 Ep 29/60 (10.5s | lr=4.5e-04) | Loss: 1.1999 | Val RMSE: 0.5987 | Val RRMSE_t: 0.5870 | Val RRMSE_s: 0.4057 | Val CC: 0.8112 | Best: 29 | checkpoint OK
+1707.5s 655 [Heartbeat] Ep 30/60 batch 50/142 | loss=1.1976
+1711.0s 656 [Heartbeat] Ep 30/60 batch 100/142 | loss=1.1969
+1714.5s 657 Ep 30/60 (10.5s | lr=4.5e-04) | Loss: 1.1957 | Val RMSE: 0.6014 | Val RRMSE_t: 0.5888 | Val RRMSE_s: 0.3995 | Val CC: 0.8110 | Best: 29 | checkpoint OK
+1718.1s 658 [Heartbeat] Ep 31/60 batch 50/142 | loss=1.1905
+1721.6s 659 [Heartbeat] Ep 31/60 batch 100/142 | loss=1.1947
+1725.1s 660 Ep 31/60 (10.6s | lr=4.5e-04) | Loss: 1.1925 | Val RMSE: 0.6043 | Val RRMSE_t: 0.5932 | Val RRMSE_s: 0.4087 | Val CC: 0.8066 | Best: 29 | checkpoint OK
+1728.6s 661 [Heartbeat] Ep 32/60 batch 50/142 | loss=1.1895
+1732.1s 662 [Heartbeat] Ep 32/60 batch 100/142 | loss=1.1920
+1735.6s 663 Ep 32/60 (10.5s | lr=4.5e-04) | Loss: 1.1919 | Val RMSE: 0.6057 | Val RRMSE_t: 0.5933 | Val RRMSE_s: 0.4015 | Val CC: 0.8077 | Best: 29 | checkpoint OK
+1739.1s 664 [Heartbeat] Ep 33/60 batch 50/142 | loss=1.1886
+1742.7s 665 [Heartbeat] Ep 33/60 batch 100/142 | loss=1.1874
+1746.2s 666 Ep 33/60 (10.5s | lr=4.5e-04) | Loss: 1.1882 | Val RMSE: 0.6017 | Val RRMSE_t: 0.5908 | Val RRMSE_s: 0.4109 | Val CC: 0.8079 | Best: 29 | checkpoint OK
+1749.7s 667 [Heartbeat] Ep 34/60 batch 50/142 | loss=1.1868
+1753.1s 668 [Heartbeat] Ep 34/60 batch 100/142 | loss=1.1866
+1756.7s 669 Ep 34/60 (10.6s | lr=2.2e-04) | Loss: 1.1848 | Val RMSE: 0.6050 | Val RRMSE_t: 0.5942 | Val RRMSE_s: 0.4134 | Val CC: 0.8061 | Best: 29 | checkpoint OK
+1760.2s 670 [Heartbeat] Ep 35/60 batch 50/142 | loss=1.1801
+1763.7s 671 [Heartbeat] Ep 35/60 batch 100/142 | loss=1.1782
+1767.3s 672 Ep 35/60 (10.5s | lr=2.2e-04) | Loss: 1.1773 | Val RMSE: 0.6024 | Val RRMSE_t: 0.5915 | Val RRMSE_s: 0.4103 | Val CC: 0.8072 | Best: 29 | checkpoint OK
+1770.7s 673 [Heartbeat] Ep 36/60 batch 50/142 | loss=1.1798
+1774.3s 674 [Heartbeat] Ep 36/60 batch 100/142 | loss=1.1790
+1777.8s 675 Ep 36/60 (10.5s | lr=2.2e-04) | Loss: 1.1767 | Val RMSE: 0.6007 | Val RRMSE_t: 0.5892 | Val RRMSE_s: 0.4050 | Val CC: 0.8093 | Best: 29 | checkpoint OK
+1781.3s 676 [Heartbeat] Ep 37/60 batch 50/142 | loss=1.1714
+1784.8s 677 [Heartbeat] Ep 37/60 batch 100/142 | loss=1.1730
+1788.4s 678 Ep 37/60 (10.6s | lr=2.2e-04) | Loss: 1.1746 | Val RMSE: 0.6033 | Val RRMSE_t: 0.5931 | Val RRMSE_s: 0.4173 | Val CC: 0.8059 | Best: 29 | checkpoint OK
+1791.9s 679 [Heartbeat] Ep 38/60 batch 50/142 | loss=1.1725
+1795.4s 680 [Heartbeat] Ep 38/60 batch 100/142 | loss=1.1730
+1798.9s 681 Ep 38/60 (10.5s | lr=2.2e-04) | Loss: 1.1736 | Val RMSE: 0.6015 | Val RRMSE_t: 0.5912 | Val RRMSE_s: 0.4153 | Val CC: 0.8073 | Best: 29 | checkpoint OK
+1802.4s 682 [Heartbeat] Ep 39/60 batch 50/142 | loss=1.1671
+1805.9s 683 [Heartbeat] Ep 39/60 batch 100/142 | loss=1.1689
+1809.5s 684 Ep 39/60 (10.6s | lr=1.1e-04) | Loss: 1.1691 | Val RMSE: 0.6015 | Val RRMSE_t: 0.5901 | Val RRMSE_s: 0.4077 | Val CC: 0.8091 | Best: 29 | checkpoint OK
+1813.0s 685 [Heartbeat] Ep 40/60 batch 50/142 | loss=1.1665
+1816.4s 686 [Heartbeat] Ep 40/60 batch 100/142 | loss=1.1667
+1820.0s 687 Ep 40/60 (10.5s | lr=1.1e-04) | Loss: 1.1661 | Val RMSE: 0.6011 | Val RRMSE_t: 0.5899 | Val RRMSE_s: 0.4075 | Val CC: 0.8084 | Best: 29 | checkpoint OK
+1823.5s 688 [Heartbeat] Ep 41/60 batch 50/142 | loss=1.1699
+1827.0s 689 [Heartbeat] Ep 41/60 batch 100/142 | loss=1.1659
+1830.5s 690 Ep 41/60 (10.5s | lr=1.1e-04) | Loss: 1.1645 | Val RMSE: 0.6011 | Val RRMSE_t: 0.5896 | Val RRMSE_s: 0.4065 | Val CC: 0.8088 | Best: 29 | checkpoint OK
+1834.0s 691 [Heartbeat] Ep 42/60 batch 50/142 | loss=1.1663
+1837.5s 692 [Heartbeat] Ep 42/60 batch 100/142 | loss=1.1649
+1841.1s 693 Ep 42/60 (10.5s | lr=1.1e-04) | Loss: 1.1635 | Val RMSE: 0.6010 | Val RRMSE_t: 0.5898 | Val RRMSE_s: 0.4071 | Val CC: 0.8085 | Best: 29 | checkpoint OK
+1844.5s 694 [Heartbeat] Ep 43/60 batch 50/142 | loss=1.1648
+1848.0s 695 [Heartbeat] Ep 43/60 batch 100/142 | loss=1.1642
+1851.6s 696 Ep 43/60 (10.5s | lr=1.1e-04) | Loss: 1.1626 | Val RMSE: 0.6016 | Val RRMSE_t: 0.5901 | Val RRMSE_s: 0.4052 | Val CC: 0.8085 | Best: 29 | checkpoint OK
+1855.1s 697 [Heartbeat] Ep 44/60 batch 50/142 | loss=1.1596
+1858.5s 698 [Heartbeat] Ep 44/60 batch 100/142 | loss=1.1610
+1862.1s 699 Ep 44/60 (10.5s | lr=5.6e-05) | Loss: 1.1615 | Val RMSE: 0.6014 | Val RRMSE_t: 0.5907 | Val RRMSE_s: 0.4118 | Val CC: 0.8075 | Best: 29 | checkpoint OK
+1865.5s 700 [Heartbeat] Ep 45/60 batch 50/142 | loss=1.1623
+1869.1s 701 [Heartbeat] Ep 45/60 batch 100/142 | loss=1.1600
+1872.6s 702 Ep 45/60 (10.5s | lr=5.6e-05) | Loss: 1.1595 | Val RMSE: 0.6022 | Val RRMSE_t: 0.5910 | Val RRMSE_s: 0.4072 | Val CC: 0.8077 | Best: 29 | checkpoint OK
+1872.6s 703 [Early Stopping] Best epoch 29; tidak membaik 16 epoch.
+1872.8s 704 [TEST PNG] EMG | Hilbert: mulai evaluasi 10 SNR
+1873.6s 705 [TEST PNG] SNR -7 dB OK | RRMSE_t=0.7606
+1874.4s 706 [TEST PNG] SNR -6 dB OK | RRMSE_t=0.7129
+1875.2s 707 [TEST PNG] SNR -5 dB OK | RRMSE_t=0.6710
+1876.0s 708 [TEST PNG] SNR -4 dB OK | RRMSE_t=0.6339
+1876.9s 709 [TEST PNG] SNR -3 dB OK | RRMSE_t=0.6008
+1877.7s 710 [TEST PNG] SNR -2 dB OK | RRMSE_t=0.5709
+1878.5s 711 [TEST PNG] SNR -1 dB OK | RRMSE_t=0.5439
+1879.3s 712 [TEST PNG] SNR +0 dB OK | RRMSE_t=0.5191
+1880.1s 713 [TEST PNG] SNR +1 dB OK | RRMSE_t=0.4964
+1881.0s 714 [TEST PNG] SNR +2 dB OK | RRMSE_t=0.4756
+1881.0s 715 --> SELESAI [EMG | Hilbert] Best Ep=29 | Mean RMSE=0.6044 | Mean RRMSE_t=0.5985 | Mean RRMSE_s=0.4131 | Mean CC=0.8023 | Mean ΔSNR=+7.1408 dB | 8.0 menit
+1881.1s 716 
+1881.1s 717 STATUS: 6/6 mapping selesai dalam 31.1 menit.
+1881.2s 718 Mapping  Grid Artifact  Best_Epoch  Mean_RMSE  Mean_RRMSE_t  Mean_RRMSE_s  Mean_CC  Mean_SNR_Out_dB  Mean_Delta_SNR_dB  Both_Means_At_Target
+1881.2s 719 Raster 32x32      EOG          11   0.406100      0.391735      0.269076 0.915937         8.487335          10.987335                 False
+1881.2s 720 Morton / Z-Order 32x32      EOG          11   0.414281      0.400989      0.272878 0.912356         8.274051          10.774051                 False
+1881.2s 721 Hilbert 32x32      EOG          12   0.425441      0.412781      0.284290 0.908148         8.003909          10.503909                 False
+1881.2s 722 Raster 32x32      EMG          17   0.580518      0.572320      0.389812 0.819237         5.082430           7.582430                 False
+1881.2s 723 Morton / Z-Order 32x32      EMG          21   0.602487      0.597064      0.422218 0.803291         4.640688           7.140688                 False
+1881.2s 724 Hilbert 32x32      EMG          29   0.604438      0.598520      0.413122 0.802290         4.640768           7.140768                 False
+1881.2s 725 
+1881.2s 726 --- PERINGKAT FINAL [EOG] (MAPPING SELESAI) ---
+1881.2s 727 Mapping   Grid  Best_Epoch  Mean_RMSE  Mean_RRMSE_t  Mean_RRMSE_s   Mean_CC  Mean_SNR_Out_dB  Mean_Delta_SNR_dB
+1881.2s 728 Peringkat
+1881.2s 729 1                    Raster  32x32          11   0.406100      0.391735      0.269076  0.915937         8.487335          10.987335
+1881.2s 730 2          Morton / Z-Order  32x32          11   0.414281      0.400989      0.272878  0.912356         8.274051          10.774051
+1881.2s 731 3                   Hilbert  32x32          12   0.425441      0.412781      0.284290  0.908148         8.003909          10.503909
+1881.2s 732 
+1881.2s 733 [Audit Target Ketat EOG: RRMSE_t < 0.4002, RRMSE_s < 0.2707, CC > 0.911]
+1881.2s 734 - Raster                              : UNGGUL SEMUA (3/3) | RRMSE_t=0.3917 (OK), RRMSE_s=0.2691 (OK), CC=0.9159 (OK)
+1881.2s 735 - Morton / Z-Order                    : Unggul 1/3 | RRMSE_t=0.4010 (MISS), RRMSE_s=0.2729 (MISS), CC=0.9124 (OK)
+1881.2s 736 - Hilbert                             : Unggul 0/3 | RRMSE_t=0.4128 (MISS), RRMSE_s=0.2843 (MISS), CC=0.9081 (MISS)
+1881.2s 737 
+1881.2s 738 --- PERINGKAT FINAL [EMG] (MAPPING SELESAI) ---
+1881.2s 739 Mapping   Grid  Best_Epoch  Mean_RMSE  Mean_RRMSE_t  Mean_RRMSE_s   Mean_CC  Mean_SNR_Out_dB  Mean_Delta_SNR_dB
+1881.2s 740 Peringkat
+1881.2s 741 1                    Raster  32x32          17   0.580518      0.572320      0.389812  0.819237         5.082430           7.582430
+1881.2s 742 2          Morton / Z-Order  32x32          21   0.602487      0.597064      0.422218  0.803291         4.640688           7.140688
+1881.2s 743 3                   Hilbert  32x32          29   0.604438      0.598520      0.413122  0.802290         4.640768           7.140768
+1881.2s 744 
+1881.2s 745 [Audit Target Ketat EMG: RRMSE_t < 0.5841, RRMSE_s < 0.3856, CC > 0.8038]
+1881.2s 746 - Raster                              : Unggul 2/3 | RRMSE_t=0.5723 (OK), RRMSE_s=0.3898 (MISS), CC=0.8192 (OK)
+1881.2s 747 - Morton / Z-Order                    : Unggul 0/3 | RRMSE_t=0.5971 (MISS), RRMSE_s=0.4222 (MISS), CC=0.8033 (MISS)
+1881.2s 748 - Hilbert                             : Unggul 0/3 | RRMSE_t=0.5985 (MISS), RRMSE_s=0.4131 (MISS), CC=0.8023 (MISS)
+1890.1s 749 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1890.1s 750 cells[i][c] = re.sub('\\\\\|', '|', cell)
+1890.2s 751 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1890.2s 752 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1891.1s 753 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1891.3s 754 [NbConvertApp] Writing 520168 bytes to __notebook__.ipynb
+1893.7s 755 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+1894.5s 756 [NbConvertApp] Support files will be in __results___files/
+1894.5s 757 [NbConvertApp] Making directory __results___files
+1894.5s 758 [NbConvertApp] Writing 678258 bytes to __results__.html
