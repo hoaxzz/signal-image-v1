@@ -10,13 +10,13 @@ Pemindaian awal di luar Git dan cache mencatat 100 notebook (548 entri keluaran)
 
 | Sumber lokal | Isi yang dapat ditelusuri | Kedudukan |
 |---|---|---|
-| [Konstruksi](../notebooks/syntetic-data-construction.ipynb), [NPY](../Dataset/) | Z-score terpisah, pasangan acak, 10 SNR, keluaran matriks | Hulu seluruh uraian data |
+| [Konstruksi](../notebooks/syntetic-data-construction.ipynb), [NPY](../pipeline/Dataset/) | Z-score terpisah, pasangan acak, 10 SNR, keluaran matriks | Hulu seluruh uraian data |
 | [Perbandingan umum](../notebooks/compare_signal_to_image_methods.ipynb), [sirkular](../notebooks/compare_circular_mapping_methods.ipynb), [hasil](../outputs/) | 12 dan 14 kandidat; sebagian menghasilkan fitur, bukan nilai pada piksel unik | Uji representasi, bukan 26 model denoising |
 | [Codec](../src/hilbert_png_codec.py), [pipeline](../pipeline/), [draf lama](BAB_3_METODOLOGI_PENELITIAN_HILBERT.md) | Pengemasan Hilbert float32; demonstrasi satu kurva | Pembanding konversi langsung |
 | [Audit arsip](../ANALISIS_CSV_KAGGLE_SEMUA_MAPPING.md), [draf](../draft/) | CAE, IsoUNet, PatchAttention, Base-256, klasifikasi byte, MiniDnCNN awal, normalisasi, V4–V5 | Jalur alternatif. PSNR, BER, PSD dan magnitudo FFT bukan metrik yang dapat dipertukarkan. |
 | [Max-Abs](../final/), [V6](../bismillah%20final/mini-dncnn-v6-6-notebooks/) | Dua bagian Max-Abs; V6 memakai dua cabang, EMA, satu seed, kisi besar hanya untuk spiral EOG | Pembanding historis; tidak mewakili prosedur V7 |
 | [Notebook V7](../bismillah-final-v7/), [konfigurasi contoh](../bismillah-final-v7/mini-dncnn-v7-01-raster/results/mini_dncnn_v7_raster_D_val/config.json) | Varian D, tiga seed, loss enam komponen, seleksi empat metrik, grid menurut geometri | Acuan utama karena ada kecocokan kode, hash, riwayat dan checkpoint |
-| [Kaggle](../bismillah-final-v7/per_snr.csv), [inferensi lokal](data_bab4/inferensi_lokal.csv), [contoh](data_bab4/contoh_uji.npz) | 360 validasi Kaggle; 360 validasi lokal untuk pemeriksaan dan 360 uji lokal | Gunakan satu sumber validasi saja. Arsip lokal memperbarui catatan lama yang menyatakan belum ada pengujian V7. |
+| [Kaggle](../bismillah-final-v7/per_snr.csv), [inferensi lokal](data_bab4/inferensi_lokal.csv), [contoh](data_bab4/contoh.csv) | 360 validasi Kaggle; 360 validasi lokal untuk pemeriksaan dan 360 uji lokal | Gunakan satu sumber validasi saja. Arsip lokal memperbarui catatan lama yang menyatakan belum ada pengujian V7. |
 | [Benchmark pembanding](../paper%20sejenis/benchmark_papers_outputs/), [kode](../paper%20sejenis/benchmark_paper_sejenis_denoiser.ipynb) | DuoCL, GCTNet dan U-Net STFT lokal | Skor uji dibandingkan dengan uji, bukan angka terbitan |
 
 **Temuan penentu.** Pada validasi tiga seed, RMSE terendah dicapai Fermat untuk EOG dan Vogel untuk EMG. Pada pengujian lokal, urutannya berubah menjadi Morton dan Fermat. Pengamatan ini harus ditafsirkan sebagai hasil konfigurasi, bukan efek kurva saja. Rekap seluruh versi dan hasil per keluarga tersedia dalam [arsip lintas versi](../ANALISIS_AKHIR_EEG_VERSI_LAMA_V7_DAN_PENELITIAN_TERKAIT.md); keterangan ketiadaan uji V7 di arsip itu hanya sesuai untuk folder Kaggle.

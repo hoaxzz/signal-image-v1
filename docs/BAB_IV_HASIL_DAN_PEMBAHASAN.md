@@ -486,9 +486,9 @@ Seluruh metrik dihitung menurut Persamaan (2.46)–(2.50). Hasil validasi berasa
 | Fermat Spiral | `64×64` | **`0,566797 ± 0,002803`** | **`0,557884`** | **`0,378612`** | **`0,827718`** | **`7,820657`** |
 | Vogel Spiral | `64×64` | `0,566945 ± 0,002586` | `0,558048` | `0,378758` | `0,827687` | `7,817619` |
 
-### 4.6.3 Hasil Berdasarkan Tingkat SNR & Visualisasi Denoising
+### 4.6.3 Hasil Evaluasi Berdasarkan Tingkat SNR
 
-Tabel 4.22, Gambar 4.20, dan Gambar 4.21 menunjukkan penurunan galat monoton seiring naiknya SNR masukan (`−7` ke `+2` dB), sementara `ΔSNR` terbesar terjadi pada kondisi paling bising (`−7 dB`: `+14,75 dB` EOG; `+10,16 dB` EMG). Contoh bentuk gelombang uji pertama (`−3 dB`, `seed 42`) ditampilkan pada Gambar 4.22 dan Gambar 4.23, sedangkan perbandingan interval errorbar dirangkum pada Gambar 4.24.
+Tabel 4.22, Gambar 4.20, dan Gambar 4.21 menunjukkan penurunan galat monoton seiring naiknya SNR masukan (`−7` ke `+2` dB), sementara `ΔSNR` terbesar terjadi pada kondisi paling bising (`−7 dB`: `+14,75 dB` EOG; `+10,16 dB` EMG).
 
 **Tabel 4.22. Metrik uji rata-rata (6 pemetaan × 3 seed) per tingkat SNR.**
 
@@ -523,6 +523,10 @@ Tabel 4.22, Gambar 4.20, dan Gambar 4.21 menunjukkan penurunan galat monoton sei
 
 **Gambar 4.21. Pengaruh tingkat SNR terhadap lima metrik uji EMG.** Fermat mencatat rata-rata RMSE terendah pada seluruh sepuluh tingkat SNR.
 
+### 4.6.4 Visualisasi Hasil Denoising
+
+Contoh bentuk gelombang uji pertama (`−3 dB`, `seed 42`) ditampilkan pada Gambar 4.22 (artefak EOG) dan Gambar 4.23 (artefak EMG), sedangkan perbandingan ringkas lima metrik uji lintas pemetaan dirangkum pada Gambar 4.24.
+
 ![Contoh rekonstruksi EEG dengan artefak EOG](figures/bab4/tesis_20.png)
 
 **Gambar 4.22. Contoh denoising uji pertama EOG (`−3 dB`, `seed 42`, indeks `3.060`).** RMSE campuran `1,41254` turun menjadi `0,30538–0,33093`.
@@ -535,14 +539,14 @@ Tabel 4.22, Gambar 4.20, dan Gambar 4.21 menunjukkan penurunan galat monoton sei
 
 **Gambar 4.24. Ringkasan lima metrik pengujian lokal menurut pemetaan dan artefak.** Selisih antartugas jauh lebih besar daripada selisih antarpemetaan dalam satu tugas.
 
-### 4.6.4 Pembahasan: Lossless, Ketetanggaan Spasial, dan Keterbatasan
+### 4.6.5 Analisis dan Pembahasan
 
 1. **Integritas 4 sumbu tidak otomatis menentukan peringkat denoising.** Keenam konfigurasi V7 memulihkan `512` bita ternormalisasi secara eksak tanpa model, namun tetap menghasilkan selisih galat denoising (karena *lossless* mempertahankan EEG **beserta** artefaknya).
 2. **Ketetanggaan lokal vs cabang temporal.** Hilbert dan Square Spiral sama-sama memiliki `511` transisi bertetangga langsung (`1,00 px`), tetapi Morton (`256` transisi, `1,58 px`) unggul di uji EOG (`0,375089`) dan Fermat/Vogel (`37,57–37,58 px`) unggul di uji EMG (`0,566797–0,566945`). Keberadaan kanal posisi dan cabang temporal 1D memungkinkan model mengompensasi ketiadaan lokalitas polar.
 3. **Pergeseran validasi ke uji & variasi antar-seed.** Selisih RMSE antara peringkat pertama dan kedua pada data uji hanya `0,00054` (EOG) dan `0,00015` (EMG) — lebih kecil daripada simpangan baku antar-seed (`0,00136–0,00280`), sehingga tidak membuktikan superioritas statistik satu geometri.
 4. **Keterbatasan dan faktor perancu.** Ukuran `64×64` dan *microbatch* `64` hanya digunakan pada dua spiral kontinu sehingga efek resolusi dan geometri tercampur; `3.400` segmen EEG bersih beririsan antara EOG dan EMG; pemisahan subjek asli serta satuan fisik mentah `[PERLU VERIFIKASI]`; dan split uji yang sama pernah diamati pada pengembangan versi V1–V6.
 
-### 4.6.5 Perbandingan dengan Penelitian Terdahulu (Subbab 2.1)
+### 4.6.6 Perbandingan dengan Penelitian Terdahulu (Subbab 2.1)
 
 Perbandingan numerik dibatasi pada pembanding lokal baris `10–12` **Tabel 2.1** ([ringkasan pembanding](../paper%20sejenis/benchmark_papers_outputs/ringkasan_paper_sejenis.csv)). Untuk menghindari pemilihan pasca-uji, baris V7 memakai **pemenang validasi** (`Fermat` untuk EOG, `Vogel` untuk EMG). Nilai pembanding berasal dari eksekusi lokal 1 seed, bukan kutipan skor publikasi asli.
 
@@ -561,7 +565,7 @@ Perbandingan numerik dibatasi pada pembanding lokal baris `10–12` **Tabel 2.1*
 
 Pada EOG, RMSE V7 Fermat sekitar `4,74%` lebih rendah daripada GCTNet dengan jumlah parameter sekitar `56,6%` lebih sedikit daripada DuoCL. Pada EMG, V7 Vogel tertinggal sekitar `1,99%` dari DuoCL lokal. Kesamaan hash data lintas *notebook* pembanding dan kesetaraan anggaran optimisasi masih `[PERLU VERIFIKASI]`.
 
-### 4.6.6 Ringkasan Temuan Penelitian
+### 4.6.7 Ringkasan Hasil Penelitian
 
 1. **Pembuktian jaminan *lossless* lintas 4 sumbu:** keempat lintasan diskret (Raster, Morton, Hilbert, Square Spiral) dalam wadah `RGBA float32 PNG` berstatus **Lossless Murni** (`0` tabrakan, *straight-alpha* bebas *alpha premultiplication*). Fermat dan Vogel V7 berstatus **Lossless Bersyarat** (`6` & `8` tabrakan pra-resolusi di `32×32`, `0` di `64×64`; wajib *resolver* dan LUT). Sebaliknya, Base-256 24-bit (`RMSE 1,39e-06`), Grayscale `uint8` (`RMSE 0,00616`), serta sebagian besar varian sirkular dan waktu–frekuensi eksplorasi terbukti bersifat *lossy* terhadap `float32` penuh.
 2. **Evaluasi denoising (MiniDnCNN V7 varian D):** pada validasi, Fermat memimpin EOG (`0,383033`) dan Vogel memimpin EMG (`0,557772`); pada uji lokal bobot beku, Morton memimpin EOG (`0,375089`) dan Fermat memimpin EMG (`0,566797`). Pada perbandingan terhadap pembanding lokal (aturan pemenang validasi), V7 unggul pada EOG namun masih tertinggal dari DuoCL pada EMG.

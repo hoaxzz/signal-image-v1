@@ -171,7 +171,7 @@ Klasifikasi operasional dibatasi pada lapisan yang diperiksa:
 2. **Lossless bersyarat:** keunikan atau pemulihan bergantung pada tabel, parameter, penanganan tabrakan, atau syarat invers tertentu. Pemulihan mendekati eksak dalam aritmetika numerik harus dibedakan dari identitas byte.
 3. **Lossy:** ada penimpaan destruktif, pemotongan nilai, kuantisasi banyak-ke-satu, atau komponen esensial yang tidak disimpan. Pembatasan koordinat sendiri belum membuktikan hilangnya amplitudo jika keunikan dipulihkan sebelum penulisan.
 
-### 2.4.3 Algoritma pemetaan
+### 2.4.3 Rumus Matematis Seluruh Kandidat Spatial Mapping (Sumbu 1)
 
 **Raster.** Pembagian bulat menentukan baris dan sisa pembagian menentukan kolom.
 
@@ -319,14 +319,18 @@ G^+_{ij}=\cos(\phi_i+\phi_j),\quad G^-_{ij}=\sin(\phi_i-\phi_j),\quad
 \tag{2.25}
 $$
 
-Pada rentang nol sampai satu, diagonal GASF dapat dipulihkan melalui akar dari setengah jumlah diagonal dan satu, dengan minimum dan maksimum tetap tersedia. Pembulatan dapat mengubah nilai. Metode 12–13 menggunakan medan pada deret pendek. Untuk citra abu-abu, $l$ dan $d$ ialah minimum dan rentang yang diamankan seperti pada $h$. Kuantisasi 8 bit berbeda dari penyimpanan empat byte `float32`.
+Pada rentang nol sampai satu, diagonal GASF dapat dipulihkan melalui akar dari setengah jumlah diagonal dan satu, dengan minimum dan maksimum tetap tersedia; pembulatan dapat mengubah nilai. Metode 12–13 menggunakan medan tersebut pada deret pendek hasil interpolasi.
+
+### 2.4.4 Rumus Skema Encoding Kanal, Kuantisasi, dan Format Citra (Sumbu 2 & 3)
+
+Untuk citra abu-abu 8-bit (`uint8`), $l$ dan $d$ ialah minimum dan rentang yang diamankan seperti pada $h$. Kuantisasi 8 bit berbeda dari penyimpanan empat byte `float32`.
 
 $$
 q_k=\operatorname{round}(255h_k),\qquad z'_k=l+d\,q_k/255.
 \tag{2.26}
 $$
 
-**Skema *channel encoding* RGBA dan kuantisasi *fixed-point* 24-bit (Sumbu 2 & 3).** Pada skema pengemasan IEEE-754 `float32` *little-endian* ke citra 4-kanal `RGBA uint8`, tiap nilai 32-bit direpresentasikan oleh urutan empat *byte* $b_{k,0},\dots,b_{k,3}$ tanpa pembulatan; dua sel terakhir menyimpan faktor skala $s$ dan panjang $N$. Pembacaan ulang menggabungkan kembali keempat kanal untuk memulihkan pola bita asli.
+**Skema *channel encoding* RGBA dan kuantisasi *fixed-point* 24-bit.** Pada skema pengemasan IEEE-754 `float32` *little-endian* ke citra 4-kanal `RGBA uint8`, tiap nilai 32-bit direpresentasikan oleh urutan empat *byte* $b_{k,0},\dots,b_{k,3}$ tanpa pembulatan; dua sel terakhir menyimpan faktor skala $s$ dan panjang $N$. Pembacaan ulang menggabungkan kembali keempat kanal untuk memulihkan pola bita asli.
 
 $$
 \mathrm{RGBA}[r_k,c_k]=\big(b_{k,0},\,b_{k,1},\,b_{k,2},\,b_{k,3}\big),\qquad b_{k,j}\in\{0,\dots,255\}.
@@ -349,9 +353,11 @@ $$
 \tag{2.29}
 $$
 
-**Catatan Sumbu 4 (resolusi grid).** Ukuran grid $H \times W$ mengatur trade-off antara kepadatan sel (*fill ratio*, Persamaan (2.53)), overhead *padding*, biaya komputasi konvolusi 2D, dan probabilitas *collision* pada proyeksi polar kontinu: memperbesar sisi $H$ menurunkan kepadatan titik namun memperlebar jarak antar-titik pada kisi diskret sehingga mengurangi risiko dua indeks berdekatan jatuh ke sel integer yang sama.
+### 2.4.5 Pengaruh Teoritis Resolusi Grid (Sumbu 4)
 
-**Transformasi waktu–frekuensi.** Untuk jendela Hann $w$ sepanjang $L$, langkah $D$, indeks bingkai $j$ dan frekuensi $b$, koefisien STFT ditulis dengan konstanta skala $c$ mengikuti pustaka.
+Ukuran grid $H \times W$ mengatur trade-off antara kepadatan sel (*fill ratio*, Persamaan (2.53)), overhead *padding*, biaya komputasi konvolusi 2D, dan probabilitas *collision* pada proyeksi polar kontinu: memperbesar sisi $H$ menurunkan kepadatan titik namun memperlebar jarak antar-titik pada kisi diskret sehingga mengurangi risiko dua indeks berdekatan jatuh ke sel integer yang sama.
+
+**Transformasi waktu–frekuensi (pembanding non-injektif / aproksimasi).** Untuk jendela Hann $w$ sepanjang $L$, langkah $D$, indeks bingkai $j$ dan frekuensi $b$, koefisien STFT ditulis dengan konstanta skala $c$ mengikuti pustaka.
 
 $$
 S_{jb}=c\sum_{n=0}^{L-1}z_{jD+n}w_n e^{-2\pi\mathrm i bn/L},\qquad
@@ -376,7 +382,7 @@ A_j=\frac{A_{j+1}+D_j+T_{-d}(A_{j+1}-D_j)}{2\sqrt2}.
 \tag{2.32}
 $$
 
-### 2.4.4 Pemetaan balik dan rekonstruksi
+### 2.4.6 Formulasi Inverse Mapping dan Decoding Rekonstruksi
 
 Jika $P$ adalah matriks yang dibaca, $p$ hasil perataan per baris, dan $j_k$ alamat linear, deret pulih $q$ ialah
 
@@ -636,60 +642,60 @@ Tabel 2.2 menghubungkan penomoran dengan letak definisi. Satu nomor dapat memuat
 
 **Tabel 2.2. Indeks persamaan**
 
-| Nomor | Nama persamaan | Subbab |
-|---|---|---|
-| 2.1 | Standardisasi per segmen | 2.3.1 |
-| 2.2 | Daya dan RMS | 2.3.1 |
-| 2.3 | SNR campuran | 2.3.1 |
-| 2.4 | Koefisien artefak | 2.3.1 |
-| 2.5 | Pencampuran linear | 2.3.1 |
-| 2.6 | Penskalaan dan pemulihan | 2.3.2 |
-| 2.7 | Alamat dan amplitudo | 2.4.1 |
-| 2.8 | Kapasitas, batas dan pengisi | 2.4.1 |
-| 2.9 | Injektivitas | 2.4.2 |
-| 2.10 | Keterbalikan byte | 2.4.2 |
-| 2.11 | Raster | 2.4.3 |
-| 2.12 | Morton | 2.4.3 |
-| 2.13 | Kuadran Hilbert | 2.4.3 |
-| 2.14 | Orientasi Hilbert | 2.4.3 |
-| 2.15 | Pembaruan Hilbert | 2.4.3 |
-| 2.16 | Spiral persegi | 2.4.3 |
-| 2.17 | Pusat dan sudut emas | 2.4.3 |
-| 2.18 | Radius Fermat dan Vogel | 2.4.3 |
-| 2.19 | Proyeksi ke kisi | 2.4.3 |
-| 2.20 | Pemilihan alamat kosong | 2.4.3 |
-| 2.21 | Polar langsung dan tiga spiral awal | 2.4.3 |
-| 2.22 | Titik simetris, Hilbert analitik, Poincaré | 2.4.3 |
-| 2.23 | FFT polar, kisi, sektor dan cincin | 2.4.3 |
-| 2.24 | Medan polar dan skalogram | 2.4.3 |
-| 2.25 | GASF, GADF, MTF dan RP | 2.4.3 |
-| 2.26 | Kuantisasi 8 bit | 2.4.3 |
-| 2.27 | Pengemasan *byte* IEEE-754 RGBA | 2.4.3 |
-| 2.28 | Kuantisasi *fixed-point* 24-bit Base-256 | 2.4.3 |
-| 2.29 | Tingkat kecocokan *bit-exact* | 2.4.3 |
-| 2.30 | STFT | 2.4.3 |
-| 2.31 | CWT Morlet | 2.4.3 |
-| 2.32 | Haar stasioner | 2.4.3 |
-| 2.33 | Invers indeks | 2.4.4 |
-| 2.34 | Kanal topologi | 2.5.1 |
-| 2.35 | Konvolusi | 2.5.1 |
-| 2.36 | GELU dan sigmoid | 2.5.1 |
-| 2.37 | Normalisasi kelompok | 2.5.1 |
-| 2.38 | Residual spasial | 2.5.1 |
-| 2.39 | Atensi kanal | 2.5.1 |
-| 2.40 | Cabang temporal | 2.5.1 |
-| 2.41 | Gerbang fusi | 2.5.1 |
-| 2.42 | Kerugian gabungan | 2.5.2 |
-| 2.43 | AdamW | 2.5.2 |
-| 2.44 | Laju belajar dan EMA | 2.5.2 |
-| 2.45 | Skor validasi | 2.5.2 |
-| 2.46 | RMSE | 2.6.1 |
-| 2.47 | RRMSE temporal | 2.6.1 |
-| 2.48 | RRMSE spektral | 2.6.1 |
-| 2.49 | CC | 2.6.1 |
-| 2.50 | SNR dan peningkatannya | 2.6.1 |
-| 2.51 | Keunikan dan tabrakan | 2.6.2 |
-| 2.52 | Batas dan pemotongan | 2.6.2 |
-| 2.53 | Cakupan dan kepadatan | 2.6.2 |
-| 2.54 | MaxAE, MAE dan RMSE invers | 2.6.2 |
-| 2.55 | Lompatan spasial | 2.6.2 |
+| Nomor | Nama Persamaan | Sumbu / Komponen | Subbab |
+|---|---|---|---|
+| 2.1 | Standardisasi per segmen | Preprocessing | 2.3.1 |
+| 2.2 | Daya dan RMS | Preprocessing | 2.3.1 |
+| 2.3 | SNR campuran | Preprocessing | 2.3.1 |
+| 2.4 | Koefisien artefak | Preprocessing | 2.3.1 |
+| 2.5 | Pencampuran linear | Preprocessing | 2.3.1 |
+| 2.6 | Penskalaan dan pemulihan (`noisy_std`) | Normalisasi | 2.3.2 |
+| 2.7 | Alamat dan amplitudo | Formulasi 1D→2D | 2.4.1 |
+| 2.8 | Kapasitas, batas dan pengisi | Sumbu 4 / Umum | 2.4.1 |
+| 2.9 | Injektivitas | Jaminan *Lossless* | 2.4.2 |
+| 2.10 | Keterbalikan byte | Jaminan *Lossless* | 2.4.2 |
+| 2.11 | Raster | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.12 | Morton | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.13 | Kuadran Hilbert | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.14 | Orientasi Hilbert | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.15 | Pembaruan Hilbert | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.16 | Spiral persegi | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.17 | Pusat dan sudut emas | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.18 | Radius Fermat dan Vogel | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.19 | Proyeksi ke kisi | Sumbu 1 (Mapping) | 2.4.3 |
+| 2.20 | Pemilihan alamat kosong | Sumbu 1 (Resolusi) | 2.4.3 |
+| 2.21 | Polar langsung dan tiga spiral awal | Sumbu 1 (Eksplorasi) | 2.4.3 |
+| 2.22 | Titik simetris, Hilbert analitik, Poincaré | Sumbu 1 (Eksplorasi) | 2.4.3 |
+| 2.23 | FFT polar, kisi, sektor dan cincin | Sumbu 1 (Eksplorasi) | 2.4.3 |
+| 2.24 | Medan polar dan skalogram | Sumbu 1 (Eksplorasi) | 2.4.3 |
+| 2.25 | GASF, GADF, MTF dan RP | Sumbu 1 (Eksplorasi) | 2.4.3 |
+| 2.26 | Kuantisasi 8 bit | Sumbu 3 (Kuantisasi) | 2.4.4 |
+| 2.27 | Pengemasan *byte* IEEE-754 RGBA | Sumbu 2 & 3 (Encoding/PNG) | 2.4.4 |
+| 2.28 | Kuantisasi *fixed-point* 24-bit Base-256 | Sumbu 2 & 3 (Encoding/Kuantisasi) | 2.4.4 |
+| 2.29 | Tingkat kecocokan *bit-exact* | Sumbu 3 (Integritas PNG) | 2.4.4 |
+| 2.30 | STFT | Pembanding Domain TF | 2.4.5 |
+| 2.31 | CWT Morlet | Pembanding Domain TF | 2.4.5 |
+| 2.32 | Haar stasioner | Pembanding Domain TF | 2.4.5 |
+| 2.33 | Invers indeks | Rekonstruksi | 2.4.6 |
+| 2.34 | Kanal topologi | Arsitektur (Input) | 2.5.1 |
+| 2.35 | Konvolusi | Arsitektur | 2.5.1 |
+| 2.36 | GELU dan sigmoid | Arsitektur | 2.5.1 |
+| 2.37 | Normalisasi kelompok | Arsitektur | 2.5.1 |
+| 2.38 | Residual spasial | Arsitektur | 2.5.1 |
+| 2.39 | Atensi kanal | Arsitektur | 2.5.1 |
+| 2.40 | Cabang temporal | Arsitektur | 2.5.1 |
+| 2.41 | Gerbang fusi | Arsitektur | 2.5.1 |
+| 2.42 | Kerugian gabungan | Pelatihan (*Loss*) | 2.5.2 |
+| 2.43 | AdamW | Pelatihan (*Optimizer*) | 2.5.2 |
+| 2.44 | Laju belajar dan EMA | Pelatihan (*Scheduler*) | 2.5.2 |
+| 2.45 | Skor validasi | Pelatihan (*Seleksi*) | 2.5.2 |
+| 2.46 | RMSE | Metrik Denoising | 2.6.1 |
+| 2.47 | RRMSE temporal | Metrik Denoising | 2.6.1 |
+| 2.48 | RRMSE spektral | Metrik Denoising | 2.6.1 |
+| 2.49 | CC | Metrik Denoising | 2.6.1 |
+| 2.50 | SNR dan peningkatannya | Metrik Denoising | 2.6.1 |
+| 2.51 | Keunikan dan tabrakan | Indikator *Lossless* | 2.6.2 |
+| 2.52 | Batas dan pemotongan | Indikator *Lossless* | 2.6.2 |
+| 2.53 | Cakupan dan kepadatan | Sumbu 4 / *Lossless* | 2.6.2 |
+| 2.54 | MaxAE, MAE dan RMSE invers | Indikator *Lossless* | 2.6.2 |
+| 2.55 | Lompatan spasial | Indikator Geometri | 2.6.2 |

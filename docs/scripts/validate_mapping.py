@@ -292,7 +292,13 @@ def base256_and_alpha(z):
 
 def main():
     env = v7.load_functions()
-    path = ROOT / "Dataset/EOG/linear_synthetic.npy"
+    candidates = [
+        ROOT / "Dataset/EOG/linear_synthetic.npy",
+        ROOT / "pipeline/Dataset/EOG/linear_synthetic.npy",
+    ]
+    path = next((p for p in candidates if p.exists()), None)
+    if path is None:
+        raise FileNotFoundError(f"Dataset EOG tidak ditemukan di: {candidates}")
     y = np.load(path, allow_pickle=True).item()[0][0]
     scale = np.float32(env["compute_norm_scale"](y))
     z = y / scale

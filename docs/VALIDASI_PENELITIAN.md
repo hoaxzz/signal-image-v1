@@ -22,7 +22,7 @@ Dokumen ini memuat hasil audit pemisahan peran antar-bab, konsistensi **Daftar P
 |---|---|---|---|---|---|
 | **2.1.1–2.1.3** | `references.bib`, P, `DRAFT_PAPER_SCOPUS_ID.md` | BibTeX, Tabel 2.1 (18 entri) | — | Zhang 2021/2017 & Wu–He 2018 terverifikasi lokal; entri tak lengkap ditandai `PV` | Sesuai (`[PERLU VERIFIKASI]` sumber primer untuk entri PV) |
 | **2.2–2.3** | K, V | `z_score`, `compute_alpha`, `contaminate_signal`, `compute_norm_scale` | `(2.1)`–`(2.6)` | Definisi simbolik lengkap & terpusat di BAB II | Sesuai |
-| **2.4.1–2.4.4** | V, E1, E2, `draft/kaggle_base256_rgba_dncnn/` | `get_mapping_indices`, `_hilbert_d2xy`, `_hilbert_rot`, `_resolve_unique_coords`, `m1`–`m14`, `encode_hilbert_base256_png`, `decode_mapping_png` | `(2.7)`–`(2.33)` | Kerangka 4 sumbu: 6 mapping V7 + kandidat eksplorasi + IEEE-754 RGBA + Base-256 24-bit + `BER_exact` + invers | Sesuai |
+| **2.4.1–2.4.6** | V, E1, E2, `draft/kaggle_base256_rgba_dncnn/` | `get_mapping_indices`, `_hilbert_d2xy`, `_hilbert_rot`, `_resolve_unique_coords`, `m1`–`m14`, `encode_hilbert_base256_png`, `decode_mapping_png` | `(2.7)`–`(2.33)` | Kerangka 4 sumbu: `2.4.3` *spatial mapping* (Sumbu 1), `2.4.4` *encoding*/kuantisasi/format (Sumbu 2 & 3), `2.4.5` resolusi grid (Sumbu 4) & TF pembanding, `2.4.6` invers | Sesuai |
 | **2.5.1–2.5.2** | V | `get_topology_coord_channels`, `MiniDnCNN`, `DualPathDilatedBlock2D`, `SEBlock2D`, `TemporalCNN`, `MiniDnCNNV7`, `loss_v7`, `fit`, `validation_metrics` | `(2.34)`–`(2.45)` | Rumus konvolusi, aktivasi, GroupNorm, residual, SE, cabang temporal, gate, loss 6 suku, AdamW, warmup–cosine, EMA, skor validasi | Sesuai |
 | **2.6.1–2.6.2** | V, `validate_mapping.py` | `compute_metrics`, audit geometri & *round-trip* | `(2.46)`–`(2.55)` | 5 metrik denoising + indikator *lossless* (`U, C, O, C_clip, Coverage, Fill, MaxAE, MAE, RMSE_balik, J_spasial`) | Sesuai |
 | **2.7** | `BAB_II_TINJAUAN_PUSTAKA.md` | Kerangka pemikiran, Tabel 2.2 | `(2.1)`–`(2.55)` | Mermaid + `04_kerangka.png`; 55 indeks persamaan cocok 1-ke-1 | Sesuai |
@@ -36,7 +36,7 @@ Dokumen ini memuat hasil audit pemisahan peran antar-bab, konsistensi **Daftar P
 | **4.3.1–4.3.2** | V, U | `tesis_04`, `tesis_13`, Tabel 4.6 | `(2.6)`–`(2.10)`, `(2.27)`, `(2.33)` | Jawab 3.3; payload `float32` *bit-exact*; pasca-skala `RMSE=3,56e-8` | Sesuai |
 | **4.4.1–4.4.10** | V, E1, E2, U, `draft/` | `koordinat.csv`, `geometri.csv`, `audit_reproduksi.csv`, `tesis_05`–`tesis_12`, `tesis_22`–`tesis_23` | `(2.11)`–`(2.32)`, `(2.51)`–`(2.55)` | Jawab 3.4; format A–H lengkap 6 mapping, analisis 4 sumbu, 44 baris audit, penetapan kandidat lolos | Sesuai |
 | **4.5.1–4.5.3** | R, U, V | `konvolusi.json`, `riwayat.csv`, `tesis_03`, `tesis_14`–`tesis_17` | `(2.6)`, `(2.34)`–`(2.45)` | Jawab 3.5 (ringkas & proporsional); `155.726` param; 36/36 EMA | Sesuai |
-| **4.6.1–4.6.6** | P, R, U | `per_snr.csv`, `inferensi_lokal.csv`, `ringkasan_paper_sejenis.csv`, `tesis_18`–`tesis_21`, `tesis_24` | `(2.46)`–`(2.50)` | Jawab 3.6 + perbandingan Tabel 2.1 (pemenang validasi vs pembanding lokal) + ringkasan temuan | Sesuai (hash lintas notebook `[PERLU VERIFIKASI]`) |
+| **4.6.1–4.6.7** | P, R, U | `per_snr.csv`, `inferensi_lokal.csv`, `ringkasan_paper_sejenis.csv`, `tesis_18`–`tesis_21`, `tesis_24` | `(2.46)`–`(2.50)` | Jawab 3.6: EOG (`4.6.1`), EMG (`4.6.2`), per-SNR (`4.6.3`), visualisasi denoising (`4.6.4`), analisis & pembahasan (`4.6.5`), perbandingan Tabel 2.1 (`4.6.6`), dan ringkasan hasil (`4.6.7`) | Sesuai (hash lintas notebook `[PERLU VERIFIKASI]`) |
 
 ---
 
@@ -47,13 +47,13 @@ Dokumen ini memuat hasil audit pemisahan peran antar-bab, konsistensi **Daftar P
    - `BAB_III_METODOLOGI_PENELITIAN.md`: **`0` tag, `0` blok `$$`, `0` rumus inline berat**, seluruh rujukan `Persamaan (2.x)` valid tanpa duplikasi rumus.
    - `BAB_IV_HASIL_DAN_PEMBAHASAN.md`: **`0` tag, `0` blok `$$`, `0` rumus inline berat**, seluruh rujukan `Persamaan (2.x)` valid dan diarahkan pada substitusi numerik atau pengukuran aktual.
 2. **Audit hasil eksperimen pribadi di BAB II dan BAB III:** `0` kebocoran angka hasil uji/validasi/collision pribadi pada BAB II maupun BAB III.
-3. **Audit skrip `docs/scripts/validate_mapping.py`:** kode keluar `0`, menghasilkan `44` baris verifikasi *lossless* lintas 4 sumbu (`V7`, `circular`, `global`, `src`, `draft base256`, `codec_probe straight-alpha`).
+3. **Audit skrip `docs/scripts/validate_mapping.py`:** telah diperbaiki agar mendukung lokasi dataset aktual `pipeline/Dataset/EOG/linear_synthetic.npy`, dijalankan ulang dengan **kode keluar `0`**, dan menghasilkan `44` baris verifikasi *lossless* lintas 4 sumbu (`V7`, `circular`, `global`, `src`, `draft base256`, `codec_probe straight-alpha`) pada `docs/data_bab4/audit_reproduksi.csv`.
 4. **Audit gambar PNG (seluruhnya ≥300 DPI) dan penomoran:**
    - `BAB_II_TINJAUAN_PUSTAKA.md`: `4` PNG (`figures/bab2/`), `Gambar 2.1–2.4`, `Tabel 2.1–2.2`, `0` tautan rusak.
    - `BAB_III_METODOLOGI_PENELITIAN.md`: `6` PNG (`figures/bab3/tesis_*.png`), `Gambar 3.1–3.6`, `Tabel 3.1–3.6`, `0` tautan rusak.
    - `BAB_IV_HASIL_DAN_PEMBAHASAN.md`: `24` PNG (`figures/bab4/tesis_*.png`), `Gambar 4.1–4.24`, `Tabel 4.1–4.23`, `0` tautan rusak.
    - `00_ANALISIS_KESELURUHAN_PENELITIAN.md`: `0` tautan rusak (setelah file ini dibuat).
-5. **Koreksi minor yang diterapkan dalam audit ini:** perbaikan redaksi pada BAB IV Subbab 4.3.2 untuk memperjelas operasi akar kuadrat pada perhitungan substitusi pengali SNR `−7 dB` (`√(0,999999997 ÷ 1,000000004) × 10^(7/20) = 2,23872`).
+5. **Koreksi yang diterapkan dalam audit ini:** (a) memisahkan struktur Subbab `2.4` menjadi `2.4.1–2.4.6` dan melengkapi kolom `Sumbu / Komponen` pada Tabel 2.2; (b) memisahkan Subbab `4.6` menjadi `4.6.1–4.6.7` (memisahkan per-SNR `4.6.3` dari visualisasi `4.6.4`); (c) memperbaiki resolusi path dataset pada `docs/scripts/validate_mapping.py` ke `pipeline/Dataset/EOG/linear_synthetic.npy` dan memverifikasi ulang kode keluar `0`; serta (d) memperbaiki rujukan audit substitusi pengali SNR `−7 dB` menjadi **Subbab 4.2.2** (`√(0,999999997 ÷ 1,000000004) × 10^(7/20) = 2,23872`).
 
 ---
 
