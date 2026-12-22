@@ -1,0 +1,5 @@
+{
+  "torch": "2.5.1+cu121",
+  "device": "NVIDIA GeForce GTX 1650",
+  "amp": true
+}
