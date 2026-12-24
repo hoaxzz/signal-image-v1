@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "elapsed_s": 13.53,
+  "cache_dir": "D:\\Tsaqib\\kaggle_6_mappings_cache\\eeg_6_mappings_cache",
+  "raw_dir_checked": "D:\\Tsaqib\\Dataset",
+  "alpha_premultiplication": {
+    "all_exact": true,
+    "alpha0_exact": true,
+    "alpha128_exact": true,
+    "alpha255_exact": true
+  },
+  "sha256_ok": 72,
+  "sha256_fail": 0,
+  "sample_png_count": 120,
+  "sample_png_rgba_byte_exact": 120,
+  "sample_png_padding_zero_ok": 120,
+  "sample_png_norm_bit_exact_vs_raw": 120,
+  "full_segments_checked": 474840,
+  "full_norm_bit_exact_vs_raw": 474840,
+  "cross_mapping_bit_identical": true,
+  "clean_splits_bit_exact_vs_raw": 6,
+  "global_rescale_max_abs_err": 1.9073486328125e-06,
+  "global_rescale_max_ulp": 1,
+  "note": "Payload float32 ternormalisasi (raw_noisy / scale) tersimpan 100% bit-exact di RGBA PNG. Perbedaan kecil (~1 ULP / 1e-7) pada rescaling (v * s) vs raw berasal dari pembulatan aritmetika float32 IEEE-754 saat pembagian & perkalian ulang, bukan kehilangan data pada PNG."
+}

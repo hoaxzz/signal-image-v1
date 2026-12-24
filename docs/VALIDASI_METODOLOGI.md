@@ -6,8 +6,8 @@
 
 - **K** — [konstruksi sinyal](../notebooks/syntetic-data-construction.ipynb); nomor mengikuti judul sel di notebook.
 - **D** — [data EOG](../Dataset/EOG/) dan [data EMG](../Dataset/EMG/), masing-masing `clean_eeg_all_epochs.npy` dan `linear_synthetic.npy`.
-- **V** — [enam notebook V7](../bismillah-final-v7/), contoh [Raster](../bismillah-final-v7/mini-dncnn-v7-01-raster/mini-dncnn-v7-01-raster.ipynb). Nomor adalah urutan sel kode mulai dari satu. Definisi fungsi dan kelas dibandingkan dengan pohon sintaks; hanya satu himpunan definisi ditemukan. Setiap notebook memakai nama pemetaan berbeda.
-- **R** — `results/mini_dncnn_v7_*_D_val/` di enam folder V7, [per seed](../bismillah-final-v7/per_seed.csv), [per SNR](../bismillah-final-v7/per_snr.csv) dan [audit kisi](../bismillah-final-v7/audit_grid.csv).
+- **V** — [enam notebook V7](../experiments/bismillah-final-v7/), contoh [Raster](../experiments/bismillah-final-v7/mini-dncnn-v7-01-raster/mini-dncnn-v7-01-raster.ipynb). Nomor adalah urutan sel kode mulai dari satu. Definisi fungsi dan kelas dibandingkan dengan pohon sintaks; hanya satu himpunan definisi ditemukan. Setiap notebook memakai nama pemetaan berbeda.
+- **R** — `results/mini_dncnn_v7_*_D_val/` di enam folder V7, [per seed](../experiments/bismillah-final-v7/per_seed.csv), [per SNR](../experiments/bismillah-final-v7/per_snr.csv) dan [audit kisi](../experiments/bismillah-final-v7/audit_grid.csv).
 - **G** — [pembuat gambar](scripts/generate_mapping_figures.py). Menjalankan `python docs/scripts/generate_mapping_figures.py` dari akar proyek tidak menjalankan sel pelatihan. Dependensi: Python, NumPy, Matplotlib, Pillow, enam notebook dan data lokal tepercaya. Program memuat kamus NPY yang menggunakan pickle; jangan mengganti sumber dengan berkas yang tidak dipercaya.
 
 | Subbab | File Sumber | Fungsi/Cell | Status | Catatan |
@@ -45,4 +45,4 @@
 
 ## Batas bukti
 
-Nama sumber EEGdenoiseNet dan entri Zhang dkk. (2021) mengikuti [bibliografi lokal](../draft/latex_eeg_mapping_paper/references.bib). Empat PDF proyek adalah ilustrasi draf lama. Tidak ada verifikasi terhadap naskah jurnal lengkap melalui PDF tersebut. Berkas mentah sebelum standardisasi, satuan alat, frekuensi EMG, ID subjek dan asal potongan rekaman **[PERLU VERIFIKASI]**. Nilai kembali ke skala referensi terstandardisasi, bukan mikrovolt. Pemeriksaan konsistensi data dan kode tidak menggantikan evaluasi independen.
+Nama sumber EEGdenoiseNet dan entri Zhang dkk. (2021) mengikuti [bibliografi lokal](../experiments/draft/latex_eeg_mapping_paper/references.bib). Empat PDF proyek adalah ilustrasi draf lama. Tidak ada verifikasi terhadap naskah jurnal lengkap melalui PDF tersebut. Berkas mentah sebelum standardisasi, satuan alat, frekuensi EMG, ID subjek dan asal potongan rekaman **[PERLU VERIFIKASI]**. Nilai kembali ke skala referensi terstandardisasi, bukan mikrovolt. Pemeriksaan konsistensi data dan kode tidak menggantikan evaluasi independen.

@@ -16,7 +16,7 @@ from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/figures"
-BOOKS = sorted((ROOT / "bismillah-final-v7").glob("mini-*/*.ipynb"))
+BOOKS = sorted((ROOT / "experiments/bismillah-final-v7").glob("mini-*/*.ipynb"))
 KEYS = ["raster", "morton", "hilbert", "square_spiral", "fermat_spiral", "vogel_spiral"]
 NAMES = ["Raster", "Morton / Z-Order", "Hilbert", "Square Spiral", "Fermat Spiral", "Vogel Spiral"]
 SLUGS = ["raster", "morton", "hilbert", "square_spiral", "fermat_spiral", "vogel"]

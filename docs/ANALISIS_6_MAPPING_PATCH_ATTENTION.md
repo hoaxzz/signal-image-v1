@@ -2,8 +2,8 @@
 
 Dokumen ini merangkum hasil penarikan dan analisis lengkap dari eksperimen Kaggle GPU Tesla T4 pada arsitektur baru **`PatchAttentionDenoiser`** (`285.249` parameter, `patch_size=4`, `d_model=96`, `2` Transformer Encoder layers, `4` attention heads, `2D Sinusoidal Positional Encoding`, loss `MSE + 0.8 * L1(|rfft|)`, `100 Epoch`):
 - **Kernel Kaggle:** [`akipss/patch-attention-6-mappings-denoiser`](https://www.kaggle.com/code/akipss/patch-attention-6-mappings-denoiser)
-- **Notebook Terisi Output Kaggle:** `D:\Tsaqib\kaggle_patch_attention\patch_attention_6_mappings_denoiser.ipynb`
-- **Artefak Output Kaggle:** `D:\Tsaqib\kaggle_patch_attention\kaggle_100ep_results\patch_attention_6_mappings_outputs\`
+- **Notebook Terisi Output Kaggle:** `D:\Tsaqib\experiments\kaggle_patch_attention\patch_attention_6_mappings_denoiser.ipynb`
+- **Artefak Output Kaggle:** `D:\Tsaqib\experiments\kaggle_patch_attention\kaggle_100ep_results\patch_attention_6_mappings_outputs\`
 
 Eksperimen ini dirancang khusus untuk menguji **Opsi 1**: mengganti konvolusi `3×3` murni (`HilbertCAE`) dengan **Patch-Embedding `4×4` + 2D Self-Attention**, di mana kurva *space-filling* (`Hilbert` dan `Morton`) memiliki **32/32 patch `4×4` (100%) berisi 16 sampel waktu yang utuh berurutan**, sedangkan `Raster Scan` memiliki **0/32 patch `4×4` yang utuh**. Seluruh 6 pemetaan dievaluasi end-to-end melewati berkas fisik **IEEE-754 RGBA PNG *lossless*** (`MaxDiff = 0.0`, `Bit-Exact = True`) pada `3.400` uji EOG dan `4.520` uji EMG (`SNR -7 s.d. +2 dB`).
 

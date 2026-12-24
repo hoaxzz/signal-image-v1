@@ -129,7 +129,7 @@ Subbab ini merupakan **protokol penyaringan** untuk mengevaluasi berbagai kandid
 Ruang kandidat yang ditemukan di workspace dipetakan ke dalam **empat sumbu rancangan** (rincian teori dan persamaan berada pada BAB II Subbab 2.4):
 
 1. **Sumbu 1 — *Spatial Mapping*:** mencakup enam metode utama pada benchmark MiniDnCNN V7 (**Raster Scan**, **Morton/Z-Order**, **Hilbert/HSFC**, **Square Spiral**, **Fermat Spiral**, dan **Vogel/Golden Spiral**), serta kandidat eksplorasi awal yang terdiri atas 12 transformasi umum (4 *space-filling curve* RGBA, Raster 8-bit, SWT Haar, STFT kompleks, STFT magnitudo + Griffin–Lim, CWT Morlet, GASF, MTF, dan *Recurrence Plot*) dan 14 varian pemetaan sirkular (`m1`–`m14`, termasuk Fermat `K=8` yang berbeda dari Fermat sudut emas V7).
-2. **Sumbu 2 — *Channel Encoding*:** meliputi kanal tunggal intensitas (`L`), pengemasan **4-kanal IEEE-754 `RGBA uint8`** (*little-endian byte splitting*), pengemasan ***fixed-point* 24-bit Base-256 RGBA** (`draft/`), tensor masukan model 2-kanal (`amp+mask`, eksperimen awal) dan 5-kanal (`amp+mask+topologi`, V7), serta arsip eksplorasi `pure_rgba`, `bitflip`, dan `byteclf`.
+2. **Sumbu 2 — *Channel Encoding*:** meliputi kanal tunggal intensitas (`L`), pengemasan **4-kanal IEEE-754 `RGBA uint8`** (*little-endian byte splitting*), pengemasan ***fixed-point* 24-bit Base-256 RGBA** (`experiments/draft/`), tensor masukan model 2-kanal (`amp+mask`, eksperimen awal) dan 5-kanal (`amp+mask+topologi`, V7), serta arsip eksplorasi `pure_rgba`, `bitflip`, dan `byteclf`.
 3. **Sumbu 3 — Kuantisasi dan Format Penyimpanan:** mencakup presisi `float32` penuh dalam **PNG *lossless*** (`RGBA`, `compress_level=1`, termasuk pengujian *straight-alpha*), `float32` dalam berkas `.npy`, kuantisasi `uint8` 8-bit PNG (`L`), dan kuantisasi *fixed-point* 24-bit pada Base-256 RGBA PNG.
 4. **Sumbu 4 — Resolusi Grid:** mencakup perbandingan ukuran **`32 × 32`** (`1.024` sel) dan **`64 × 64`** (`4.096` sel) untuk segmen $N = 512$, di samping ukuran domain eksplorasi (`512×512` untuk GASF/MTF/RP, `33×33` untuk STFT, `32×512` untuk CWT, dan `5×512` untuk SWT).
 
@@ -152,7 +152,7 @@ Ruang kandidat yang ditemukan di workspace dipetakan ke dalam **empat sumbu ranc
 |---|---|---|---|---|
 | 2. *Channel Encoding* | Single-channel `uint8` (`L` + `min/max`) | Persamaan (2.26) | Kehilangan presisi banyak-ke-satu | Uji *lossless* awal |
 | 2. *Channel Encoding* | 4-kanal IEEE-754 `RGBA uint8` | Persamaan (2.27), (2.29) | Bebas *loss* bila *straight alpha* | Utama V7 & prototipe `src/` |
-| 2. *Channel Encoding* | *Fixed-point* 24-bit Base-256 RGBA | Persamaan (2.28), (2.29) | Galat pembulatan `ε_q` & *clipping* | Eksplorasi `draft/` |
+| 2. *Channel Encoding* | *Fixed-point* 24-bit Base-256 RGBA | Persamaan (2.28), (2.29) | Galat pembulatan `ε_q` & *clipping* | Eksplorasi `experiments/draft/` |
 | 2. *Channel Encoding* | Tensor 2-kanal & 5-kanal (`+mask/+topo`) | Persamaan (2.7), (2.34) | Tidak ada (kanal bantu terpisah) | Awal & utama V7 |
 | 3. Kuantisasi & Format | `float32` PNG *lossless* (`compress_level=1`) | Persamaan (2.10), (2.27) | Potensi *alpha premultiplication* | Utama V7 + uji *probe* |
 | 3. Kuantisasi & Format | `float32` `.npy` & `uint8` PNG `L` | Persamaan (2.25)–(2.26), (2.30)–(2.32) | Aproksimasi / kuantisasi 8-bit | Uji *lossless* awal |

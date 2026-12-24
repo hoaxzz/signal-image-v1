@@ -55,6 +55,10 @@ tensorboard_logs/
 pytorch_wavelets/
 clear pipeline dari dosen saya/
 
+# Generated cache sample images & local IDE agent hooks
+kaggle_6_mappings_cache/eeg_6_mappings_cache/sample_pngs/
+.github/modernize/
+
 # Kaggle / competition
 kaggle.json
 *.kaggle/

@@ -314,7 +314,7 @@ Gambar 4.13 memperlihatkan lokasi tabrakan pra-resolusi pada kedua spiral V7 ket
 
 1. **Sumbu 2 (*Channel Encoding*) & Sumbu 3 (Kuantisasi/Format PNG):**
    - **Single-channel Grayscale `uint8` (`raster_gray8`):** meski `0` tabrakan, kuantisasi 8-bit menurut Persamaan (2.26) menyebabkan *loss* permanen (`MaxAE = 0,0108`, `RMSE = 0,00616`, `exact = False`). Misalnya nilai awal `0,856061` terkuantisasi menjadi kode `162` dan kembali `0,849286`.
-   - ***Fixed-point* 24-bit Base-256 RGBA (`draft/`):** merujuk Persamaan (2.28), integer 24-bit rentang `[-40, +40]` tersimpan tepat dalam PNG (`1.831 B`), tetapi terhadap `float32` masih tersisa galat pembulatan `MaxAE = 2,38 × 10⁻⁶`, `MAE = 1,21 × 10⁻⁶`, `RMSE = 1,39 × 10⁻⁶` (`exact = False`).
+   - ***Fixed-point* 24-bit Base-256 RGBA (`experiments/draft/`):** merujuk Persamaan (2.28), integer 24-bit rentang `[-40, +40]` tersimpan tepat dalam PNG (`1.831 B`), tetapi terhadap `float32` masih tersisa galat pembulatan `MaxAE = 2,38 × 10⁻⁶`, `MAE = 1,21 × 10⁻⁶`, `RMSE = 1,39 × 10⁻⁶` (`exact = False`).
    - **4-kanal IEEE-754 `RGBA uint8` (*little-endian*):** merujuk Persamaan (2.27) dan (2.29), seluruh enam pemetaan V7 dan prototipe `src/` memulihkan **100% bita identik** (`exact = True`) pada payload ternormalisasi. Uji *probe* **Pillow PNG *straight-alpha*** (`alpha = 0, 128, 255` + RGB acak, `4.196 B`) membuktikan **`max_diff = 0`** dan **bebas *alpha premultiplication***.
    - **`uint16` dan format *lossy* (JPEG/WebP):** tidak ditemukan benchmark-nya di workspace (`[PERLU VERIFIKASI]`).
 2. **Sumbu 4 (Resolusi Grid — `32×32` vs `64×64`):** menaikkan grid dari `32×32` (`fill 50%`) ke `64×64` (`fill 12,5%`) menghilangkan tabrakan pra-resolusi pada seluruh pemetaan polar untuk `N = 512`, tetapi meningkatkan jumlah *padding* dan melipatgandakan lompatan spasial spiral V7 (`18,49 → 37,57 px` Fermat; `18,52 → 37,58 px` Vogel).
@@ -357,7 +357,7 @@ Tabel 4.14 merangkum seluruh `44` pengujian otomatis dari [audit numerik](data_b
 
 Berdasarkan aturan penyaringan Subbab 3.4.3:
 - **Lolos Tahap 1 (*Lossless* penyimpanan RGBA `float32` PNG):** enam *spatial mapping* (**Raster, Morton, Hilbert, Square Spiral** sebagai *Lossless Murni* di `32×32`; **Fermat dan Vogel V7** sebagai *Lossless Bersyarat* dengan *resolver* dan LUT di `64×64`). Wadah `RGBA float32 PNG` dipilih bersama agar pengujian tahap 2 berlangsung setara (*ceteris paribus*).
-- **Tidak dilanjutkan ke benchmark utama V7:** metode kuantisasi 8-bit, Base-256 24-bit, transformasi waktu–frekuensi *lossy*, *dynamic field* kuadratik, serta 12 varian sirkular *lossy*/tanpa invers. (Catatan: eksperimen terpisah `normalization_ablation`, `base256`, `pure_rgba`, `bitflip`, dan `byteclf` di `draft/` dilaporkan sebagai eksplorasi pendahuluan dan tidak dicampurkan ke peringkat V7.)
+- **Tidak dilanjutkan ke benchmark utama V7:** metode kuantisasi 8-bit, Base-256 24-bit, transformasi waktu–frekuensi *lossy*, *dynamic field* kuadratik, serta 12 varian sirkular *lossy*/tanpa invers. (Catatan: eksperimen terpisah `normalization_ablation`, `base256`, `pure_rgba`, `bitflip`, dan `byteclf` di `experiments/draft/` dilaporkan sebagai eksplorasi pendahuluan dan tidak dicampurkan ke peringkat V7.)
 
 ---
 
@@ -548,7 +548,7 @@ Contoh bentuk gelombang uji pertama (`−3 dB`, `seed 42`) ditampilkan pada Gamb
 
 ### 4.6.6 Perbandingan dengan Penelitian Terdahulu (Subbab 2.1)
 
-Perbandingan numerik dibatasi pada pembanding lokal baris `10–12` **Tabel 2.1** ([ringkasan pembanding](../paper%20sejenis/benchmark_papers_outputs/ringkasan_paper_sejenis.csv)). Untuk menghindari pemilihan pasca-uji, baris V7 memakai **pemenang validasi** (`Fermat` untuk EOG, `Vogel` untuk EMG). Nilai pembanding berasal dari eksekusi lokal 1 seed, bukan kutipan skor publikasi asli.
+Perbandingan numerik dibatasi pada pembanding lokal baris `10–12` **Tabel 2.1** ([ringkasan pembanding](../experiments/paper%20sejenis/benchmark_papers_outputs/ringkasan_paper_sejenis.csv)). Untuk menghindari pemilihan pasca-uji, baris V7 memakai **pemenang validasi** (`Fermat` untuk EOG, `Vogel` untuk EMG). Nilai pembanding berasal dari eksekusi lokal 1 seed, bukan kutipan skor publikasi asli.
 
 **Tabel 4.23. Perbandingan uji lokal V7 (pemenang validasi) terhadap pembanding lokal.**
 

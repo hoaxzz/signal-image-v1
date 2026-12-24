@@ -1,0 +1,7 @@
+Mapping,Label,Grid,Fill_Ratio_Pct,Total_Samples,Unique_Coordinates,Collision_Before_Resolution,Collision_After_Resolution,Mean_Displacement_px,Max_Displacement_px,Reconstruction_RMSE,Max_Abs_Error,PNG_Payload_Exact,Bit_Exact_Float32_After_Scale
+raster,Raster,32,50.0,512,512,0,0,0.0,0.0,7.244457478350341e-09,1.1920928955078125e-07,True,False
+morton,Morton / Z-Order,32,50.0,512,512,0,0,0.0,0.0,7.244457478350341e-09,1.1920928955078125e-07,True,False
+hilbert,Hilbert,32,50.0,512,512,0,0,0.0,0.0,7.244457478350341e-09,1.1920928955078125e-07,True,False
+square_spiral,Square Spiral,32,50.0,512,512,0,0,0.0,0.0,7.244457478350341e-09,1.1920928955078125e-07,True,False
+fermat_spiral,Fermat Spiral,64,12.5,512,512,0,0,0.38000993975106856,0.7071067811865476,7.244457478350341e-09,1.1920928955078125e-07,True,False
+vogel_spiral,Vogel / Golden Spiral,64,12.5,512,512,0,0,0.3791549030000819,0.7026875714261641,7.244457478350341e-09,1.1920928955078125e-07,True,False

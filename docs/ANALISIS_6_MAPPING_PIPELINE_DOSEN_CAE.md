@@ -1,8 +1,8 @@
 # Analisis Komprehensif Benchmark 6 Pemetaan Sinyal EEG ke Citra 2D (`Pipeline Dosen + HilbertCAE`, 100 Epoch — GPU Tesla T4)
 
 Dokumen ini merangkum hasil penarikan dan analisis lengkap dari dua eksperimen Kaggle GPU Tesla T4 pada protokol **Pipeline Dosen (`HilbertCAE`, `153.793` parameter, loss `MSE + 0.8 * L1(|rfft|)`, `100 Epoch`)**:
-1. **`akipss/dosen-pipeline-cae-hilbert-denoiser`** (`01. Hilbert`): output di `D:\Tsaqib\kaggle_dosen_pipeline_cae\kaggle_100ep_results\dosen_pipeline_cae_outputs\`
-2. **`akipss/dosen-pipeline-cae-5-mappings`** (`02. Square Spiral`, `03. Morton Z-Order`, `04. Raster Scan`, `05. Fermat Spiral`, `06. Vogel Spiral`): output di `D:\Tsaqib\kaggle_dosen_pipeline_cae\kaggle_100ep_results_5_mappings\dosen_pipeline_cae_5_mappings_outputs\`
+1. **`akipss/dosen-pipeline-cae-hilbert-denoiser`** (`01. Hilbert`): output di `D:\Tsaqib\experiments\kaggle_dosen_pipeline_cae\kaggle_100ep_results\dosen_pipeline_cae_outputs\`
+2. **`akipss/dosen-pipeline-cae-5-mappings`** (`02. Square Spiral`, `03. Morton Z-Order`, `04. Raster Scan`, `05. Fermat Spiral`, `06. Vogel Spiral`): output di `D:\Tsaqib\experiments\kaggle_dosen_pipeline_cae\kaggle_100ep_results_5_mappings\dosen_pipeline_cae_5_mappings_outputs\`
 
 Seluruh 6 pemetaan menggunakan **wadah *lossless* IEEE-754 RGBA PNG (`MaxDiff = 0.0`, `Bit-Exact = True`)**, arsitektur model yang persis sama (`HilbertCAE`), pembagian dataset **80% Train / 10% Val / 10% Test** (`3.400` uji EOG dan `4.520` uji EMG lintas 10 level SNR `-7` s.d. `+2 dB`), serta evaluasi akhir **wajib melewati berkas PNG fisik**.
 
@@ -109,11 +109,11 @@ Pola peringkat antar-pemetaan pada `HilbertCAE` (`153.793` parameter) **konsiste
 ## 5. Daftar Berkas Artefak Hasil Eksperimen
 
 - **Notebook & Hasil `01. Hilbert`:**
-  - `D:\Tsaqib\kaggle_dosen_pipeline_cae\dosen_pipeline_cae_hilbert_denoiser.ipynb`
-  - `D:\Tsaqib\kaggle_dosen_pipeline_cae\kaggle_100ep_results\dosen_pipeline_cae_outputs\`
+  - `D:\Tsaqib\experiments\kaggle_dosen_pipeline_cae\dosen_pipeline_cae_hilbert_denoiser.ipynb`
+  - `D:\Tsaqib\experiments\kaggle_dosen_pipeline_cae\kaggle_100ep_results\dosen_pipeline_cae_outputs\`
 - **Notebook & Hasil `02–06` (5 Pemetaan Pembanding):**
-  - `D:\Tsaqib\kaggle_dosen_pipeline_cae\dosen_pipeline_cae_5_mappings.ipynb`
-  - `D:\Tsaqib\kaggle_dosen_pipeline_cae\kaggle_100ep_results_5_mappings\dosen_pipeline_cae_5_mappings_outputs\`
+  - `D:\Tsaqib\experiments\kaggle_dosen_pipeline_cae\dosen_pipeline_cae_5_mappings.ipynb`
+  - `D:\Tsaqib\experiments\kaggle_dosen_pipeline_cae\kaggle_100ep_results_5_mappings\dosen_pipeline_cae_5_mappings_outputs\`
   - Tabel Rekap 6 Pemetaan: `ringkasan_6_mappings_lengkap_dosen_cae.csv`
   - Grafik Perbandingan 6 Pemetaan: `perbandingan_6_mappings_eog_dosen_cae.png`, `perbandingan_6_mappings_emg_dosen_cae.png`
   - Galeri PNG 5 Pemetaan: `galeri_5_mappings_eog_png.png`, `galeri_5_mappings_emg_png.png`

@@ -13,7 +13,7 @@ EEGdenoiseNet (Zhang dkk., 2021) menyediakan dasar evaluasi terawasi dengan komp
 
 Gagasan pembelajaran residual pada DnCNN (Zhang dkk., 2017) adalah memperkirakan derau untuk dikurangkan dari masukan. U-Net (Ronneberger dkk., 2015) menghubungkan fitur lintas resolusi, sedangkan mekanisme perhatian (Vaswani dkk., 2017) menyediakan cara memadukan informasi dari posisi berbeda. Ketiganya merupakan sumber gagasan arsitektural, bukan tiga hasil uji pada EEG yang dapat langsung diurutkan. Normalisasi kelompok (Wu dan He, 2018) memisahkan perhitungan statistik fitur dari statistik kelompok contoh pelatihan.
 
-Dalam [implementasi pembanding lokal](../paper%20sejenis/benchmark_paper_sejenis_denoiser.ipynb), DuoCL memakai dua skala konvolusi temporal dan BiLSTM; GCTNet menggabungkan CNN, Transformer dan pelatihan adversarial. Nama dan atribusi mengikuti notebook. Kesesuaian penuh dengan artikel asli **[PERLU VERIFIKASI]**. Pembanding 2D-STFT-UNet merupakan konfigurasi lokal, bukan publikasi tersendiri. Adapun arsitektur lain seperti ReHA-Net (berbasis *hybrid attention*, konvolusi multiskala *separable*, dan *Reversible Instance Normalization*/ReVIN) **tidak ditemukan** di berkas lokal workspace sehingga hanya dicatat sebagai `[PERLU VERIFIKASI]` tanpa mengutip rincian numerik artikelnya.
+Dalam [implementasi pembanding lokal](../experiments/paper%20sejenis/benchmark_paper_sejenis_denoiser.ipynb), DuoCL memakai dua skala konvolusi temporal dan BiLSTM; GCTNet menggabungkan CNN, Transformer dan pelatihan adversarial. Nama dan atribusi mengikuti notebook. Kesesuaian penuh dengan artikel asli **[PERLU VERIFIKASI]**. Pembanding 2D-STFT-UNet merupakan konfigurasi lokal, bukan publikasi tersendiri. Adapun arsitektur lain seperti ReHA-Net (berbasis *hybrid attention*, konvolusi multiskala *separable*, dan *Reversible Instance Normalization*/ReVIN) **tidak ditemukan** di berkas lokal workspace sehingga hanya dicatat sebagai `[PERLU VERIFIKASI]` tanpa mengutip rincian numerik artikelnya.
 
 ### 2.1.2 Penelitian terdahulu tentang transformasi satu ke dua dimensi
 
@@ -617,7 +617,7 @@ flowchart TD
 
 ### Sumber pustaka dan batas penelusuran
 
-Identitas berikut mengikuti [bibliografi proyek](../draft/latex_eeg_mapping_paper/references.bib) dan [daftar pustaka draf](DRAFT_PAPER_SCOPUS_ID.md). Daftar ini bukan pengesahan seluruh metadata dalam draf.
+Identitas berikut mengikuti [bibliografi proyek](../experiments/draft/latex_eeg_mapping_paper/references.bib) dan [daftar pustaka draf](DRAFT_PAPER_SCOPUS_ID.md). Daftar ini bukan pengesahan seluruh metadata dalam draf.
 
 - Zhang, H., Zhao, M., Wei, C., Mantini, D., Li, Z., dan Liu, Q. (2021). *EEGdenoiseNet: A benchmark dataset for deep learning solutions of EEG denoising*. Journal of Neural Engineering, 18(5), 056057. DOI: 10.1088/1741-2552/ac2bf8.
 - Zhang, K., Zuo, W., Chen, Y., Meng, D., dan Zhang, L. (2017). *Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising*. IEEE Transactions on Image Processing, 26(7), 3142–3155. DOI: 10.1109/TIP.2017.2662206.

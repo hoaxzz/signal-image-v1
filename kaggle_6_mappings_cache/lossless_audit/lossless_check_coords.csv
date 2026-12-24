@@ -1,0 +1,7 @@
+Mapping,Grid,Fill_Pct,Unique_Active,Bijective,Active_Idx_Match,Mask_OK,Topo_Inactive_Zero_OK
+raster,32,50.0,512,True,True,True,True
+morton,32,50.0,512,True,True,True,True
+hilbert,32,50.0,512,True,True,True,True
+square_spiral,32,50.0,512,True,True,True,True
+fermat_spiral,64,12.5,512,True,True,True,True
+vogel_spiral,64,12.5,512,True,True,True,True

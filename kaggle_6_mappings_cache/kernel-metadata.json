@@ -1,0 +1,15 @@
+{
+  "id": "akipss/generate-6-mappings-cache",
+  "title": "generate-6-mappings-cache",
+  "code_file": "generate-6-mappings-cache.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "akipss/syntetic-data-construction"
+  ]
+}

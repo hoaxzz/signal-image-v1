@@ -2,8 +2,8 @@
 
 Dokumen ini merangkum hasil penarikan, audit konvergensi, dan analisis ilmiah dari eksperimen Kaggle GPU Tesla T4 pada arsitektur **`IsoUNet`** (*Isotropic Symmetric 3×3 U-Net* + `AvgPool2d`, `280.737` parameter, loss `MSE + 0.8 * L1(|rfft|)`, `100 Epoch`):
 - **Kernel Kaggle:** [`akipss/isounet-6-mappings-denoiser`](https://www.kaggle.com/code/akipss/isounet-6-mappings-denoiser)
-- **Notebook Terisi Output Kaggle:** `D:\Tsaqib\kaggle_iso_unet\iso_unet_6_mappings_denoiser.ipynb`
-- **Artefak Output Kaggle:** `D:\Tsaqib\kaggle_iso_unet\kaggle_100ep_results\iso_unet_6_mappings_outputs\`
+- **Notebook Terisi Output Kaggle:** `D:\Tsaqib\experiments\kaggle_iso_unet\iso_unet_6_mappings_denoiser.ipynb`
+- **Artefak Output Kaggle:** `D:\Tsaqib\experiments\kaggle_iso_unet\kaggle_100ep_results\iso_unet_6_mappings_outputs\`
 
 Seluruh 6 pemetaan dievaluasi *ceteris paribus* menggunakan wadah *lossless* IEEE-754 RGBA PNG (`MaxDiff = 0.0`, `Bit-Exact = True`) dan evaluasi akhir melewati berkas PNG fisik pada `3.400` sampel uji EOG serta `4.520` sampel uji EMG (`SNR -7 s.d. +2 dB`).
 

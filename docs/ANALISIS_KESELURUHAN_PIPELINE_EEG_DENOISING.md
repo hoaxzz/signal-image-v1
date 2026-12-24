@@ -3,9 +3,9 @@
 ## Ringkasan Eksekutif
 
 Dokumen ini menyajikan **analisis komprehensif seluruh pipeline eksperimen** yang telah dijalankan dan tersimpan di repositori lokal (D:\Tsaqib), mencakup:
-1. **Benchmark Paper Sejenis (2D SOTA)**: DuoCL, GCTNet, 2D-STFT-UNet (paper sejenis/benchmark_papers_outputs)
-2. **EEGdenoiseNet Paper Baselines (1D Baselines)**: ComplexCNN, SimpleCNN, FCNN, LSTM (draft/eegdenoisenet_paper_baselines)
-3. **Eksperimen 6 Spatial Mapping RGBA PNG + Mini DnCNN 2D (100 Epochs)**: Raster, Morton/Z-Order, Hilbert, Square Spiral, Vogel Spiral, Fermat Spiral (draft/kaggle_mini_dncnn_2d_image)
+1. **Benchmark Paper Sejenis (2D SOTA)**: DuoCL, GCTNet, 2D-STFT-UNet (experiments/paper sejenis/benchmark_papers_outputs)
+2. **EEGdenoiseNet Paper Baselines (1D Baselines)**: ComplexCNN, SimpleCNN, FCNN, LSTM (experiments/draft/eegdenoisenet_paper_baselines)
+3. **Eksperimen 6 Spatial Mapping RGBA PNG + Mini DnCNN 2D (100 Epochs)**: Raster, Morton/Z-Order, Hilbert, Square Spiral, Vogel Spiral, Fermat Spiral (experiments/draft/kaggle_mini_dncnn_2d_image)
 4. **Benchmark Transformasi Sinyal ke Citra & Circular Mapping (Signal Level)**: 12 metode global & 15 varian circular (docs/ & 
 otebooks/)
 
@@ -160,7 +160,7 @@ Eksperimen ini mengevaluasi pengaruh **pola pemetaan sinyal 1D ke gambar 2D RGBA
 
 ## 6. DAFTAR LENGKAP FILE HASIL EXPERIMEN DI LOKAL
 
-### Paper Sejenis (D:\Tsaqib\paper sejenis\)
+### Paper Sejenis (D:\Tsaqib\experiments\paper sejenis\)
 `
 benchmark_papers_outputs/
 ├── ringkasan_paper_sejenis.csv          ← Ringkasan metrik best epoch
@@ -177,7 +177,7 @@ benchmark_papers_outputs/
 └── analisis_benchmark_paper_sejenis.md  ← Analisis detail paper sejenis
 `
 
-### 6 Spatial Mapping Experiments (D:\Tsaqib\draft\kaggle_mini_dncnn_2d_image\)
+### 6 Spatial Mapping Experiments (D:\Tsaqib\experiments\draft\kaggle_mini_dncnn_2d_image\)
 `
 01_hilbert_rgba_png/kaggle_100ep_results/mini_dncnn_outputs/ringkasan_rata_rata_eog_emg_100ep.csv
 02_square_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_square_spiral_outputs/ringkasan_rata_rata_eog_emg_100ep_square_spiral.csv
@@ -187,7 +187,7 @@ benchmark_papers_outputs/
 06_vogel_golden_spiral_rgba_png/kaggle_100ep_results/mini_dncnn_vogel_spiral_outputs/ringkasan_rata_rata_eog_emg_100ep_vogel_spiral.csv
 `
 
-### EEGdenoiseNet Baselines (D:\Tsaqib\draft\eegdenoisenet_paper_baselines\)
+### EEGdenoiseNet Baselines (D:\Tsaqib\experiments\draft\eegdenoisenet_paper_baselines\)
 `
 eegdenoisenet_paper_baselines/
 ├── eegdenoisenet_paper_baselines_summary.csv     ← Ringkasan metrik
